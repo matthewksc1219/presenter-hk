@@ -79,3 +79,29 @@ OT 23,145 + NT 7,958, 1,189 chapters) match the complete Union Version.
 - QR Code Generator for JavaScript by Kazuhiko Arase
   (`vendor/qrcode.js`, MIT, copyright header retained in file):
   pairing QR codes are generated on-device; no external QR service.
+
+## Additional Chinese translations (v1.3.0)
+Three further public-domain Chinese translations, full text, 66 books
+each, fetched chapter by chapter on 2026-12-20 from the Faith, Hope,
+Love (FHL / CBOL, bible.fhl.net) JSON API, headings and markup
+stripped, wording unchanged. CBOL states its data is under the GNU
+Free Documentation License 1.1 or later; the underlying texts are
+public domain by age:
+
+| Translation | FHL version code | First published | Verses with text |
+|---|---|---|---|
+| 文理和合本 (Wenli Union Version) | cuwv | 1919 | 31,100 |
+| 文理委辦譯本 (Delegates' Version) | wdv | 1854 | 31,100 |
+| 施約瑟淺文理譯本 (Schereschewsky Easy Wenli) | ssewb | 1902 | 31,037 |
+
+Verse numbering follows the source; a few chapters differ from the
+Union Version count (e.g. John 7:53 in the Wenli texts) and are kept
+as numbered in the source. Empty slots are verses absent in that
+translation's numbering and are marked honestly in the app.
+
+Rights checks for candidates not included: 呂振中譯本 (1952-1970,
+rights unclear / still administered) was deliberately excluded.
+Modern translations （新譯本， 現代中文譯本， 和合本修訂版， 思高本） are
+copyrighted and are not bundled; churches with a licence can add
+their text via the custom-translation import, which stores it only
+on the user's device.

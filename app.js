@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 var Core = window.PresenterCore;
-var VERSION = '1.2.0';
+var VERSION = '1.3.0';
 
 var STR = {
 en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',more:'More',
@@ -32,6 +32,7 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  helpBody:'1. AirPlay: swipe down from the top-right for Control Centre, tap Screen Mirroring, choose your Apple TV, then return here. (Choosing the Apple TV is done in iOS — a web app cannot pick it for you.)\n2. HDMI: connect an HDMI adapter/cable to the TV or projector; the iPad mirrors automatically.\n3. In Playlist, tap a slide in the filmstrip, then tap the screen icon (top left) to present full-screen. Tap right/left, swipe, or use arrow keys. The Black button blacks out the output. While presenting, the screen is kept awake where the browser supports it. Page turns show only a tiny page number briefly; long-press anywhere, or double-tap the centre, to show the full controls (previous / black / next / exit) for 1.5 seconds — tap Exit there to leave presentation mode (or press Esc on a keyboard).\n\nLimits of a web app: mirroring shows the same picture on iPad and TV, so only in full-screen presentation does the TV show just the slide — the iPad cannot show separate controls while the TV shows only slides, unlike a native app. A web app also cannot change the projector resolution; if the picture does not fill the screen, adjust the TV/projector aspect setting, or change Output Ratio in Settings.',
  splitScreen:'Extended Display',phoneRemote:'Phone Remote',control:'Control',current:'Now Showing',nextUp:'Up Next',prevSlide:'Previous',nextSlide:'Next',openPresentWindow:'Open Presentation Window',backToPlaylist:'Back to Playlist',jumpTo:'Jump to',slideN:'Slide',remoteWaiting:'Waiting for phone to connect…',remoteConnected:'Phone remote connected',remoteDisconnected:'Remote disconnected',disconnectRemote:'Disconnect Remote',pairingCode:'Pairing Code',scanQr:'Scan with your phone camera to control this presentation. No account needed.',enterCode:'Enter pairing code',connect:'Connect',connecting:'Connecting…',connFailed:'Could not connect. Check the code and that both devices are online, then try again.',acceptRemote:'A phone wants to control this presentation. Allow it?',allow:'Allow',deny:'Deny',remoteExpired:'Pairing code expired. Generate a new one.',newCode:'New Code',remoteNote:'Remote needs internet on both devices. Pairing uses the free PeerJS cloud broker for signalling only; slide content travels over an encrypted peer-to-peer WebRTC connection (relayed encrypted via TURN only if a direct path is blocked). The remote can only turn pages / black out / jump — it cannot edit or export files. Code expires in 10 minutes if unused; disconnecting kills it immediately.',splitHelp:'Extended display (separate screens):\n1. Connect the TV/projector by HDMI, or AirPlay with extended display (Stage Manager iPads: M1 or later iPad Pro/Air).\n2. Tap Open Presentation Window below — a clean slide-only window opens.\n3. Drag that window onto the TV/projector display and make it full-screen there. This window stays on the iPad as the controller: current slide, next slide, page turns, blackout and jump-to-song.\n\nOlder iPads without Stage Manager cannot extend the display; use Phone Remote, or mirror + full-screen presentation instead.',remoteHelp:'Phone remote:\n1. Keep this iPad presenting full-screen (AirPlay mirroring or HDMI).\n2. Tap Phone Remote, then scan the QR code with your phone camera (or open this app on the phone and enter the pairing code).\n3. Allow the connection on this iPad. The phone can turn pages, black out, exit presentation and jump to any song/slide, and shows current + next slide.\n\nBoth devices need internet for pairing (signalling via PeerJS cloud; content is encrypted peer-to-peer). If the church Wi-Fi blocks device-to-device traffic, use mobile data on the phone, or fall back to tapping the iPad. No internet at all = use the iPad controls directly.',presentWindow:'Presentation Window',waitingSync:'Waiting for controller…',remoteTitle:'Phone Remote',hostGone:'Presentation ended or disconnected.',retry:'Retry',
  guide:'User Guide',guideSplit:'Separate Screens — Extended Display',guideRemote:'Separate Screens — Phone Remote',guideAirplay:'AirPlay / HDMI (Mirroring)',
+ quickJump:"Quick jump",quickJumpHint:"e.g. John 3:16",go:"Go",refNotFound:"Reference not recognised. Try “John 3:16”.",searchVerses:"Search verses",searchHint:"Keyword (Traditional/Simplified both work)",searchScope:"Search in",thisTranslation:"This translation",allTranslations:"All translations",searching:"Searching…",noResults:"No verses found.",resultsShown:"results (first 100)",favorites:"Favourites",recent:"Recent",addFavorite:"★ Favourite this passage",removeFavorite:"Remove favourite",noFavorites:"No favourites yet. Choose a passage, then tap “Favourite this passage”.",noRecent:"Nothing yet. Passages you add to the playlist will appear here.",parallel:"Parallel",parallelWith:"Compare with",addBilingual:"+ Add bilingual slides to Playlist",copyShare:"Copy / Share",copied:"Copied.",customBible:"Custom translations",addCustom:"Add custom translation",customName:"Translation name (e.g. Church licensed version)",customCopyright:"Only add text you have the right to use (for example a translation your church is licensed for). The text stays on this device only — never uploaded or shared by the app.",chooseFile:"Choose file (.txt / .csv / .json / .usfm)",downloadTemplate:"Download template",templateTxt:"Text template (.txt)",templateCsv:"CSV template (.csv)",customHelp:"File formats (auto-detected):\n1. Text, one verse per line:\n創世記 1:1 經文文字\nGEN 1:1 verse text\n約翰福音 3:16 經文文字\n2. CSV: book,chapter,verse,text\n3. JSON: [{\"book\":\"GEN\",\"chapter\":1,\"verse\":1,\"text\":\"...\"}] or nested {\"GEN\":{\"1\":{\"1\":\"...\"}}}\n4. USFM: \\id GEN, \\c 1, \\v 1 text\n\nIncomplete translations are fine — missing verses are marked honestly, never filled in.",importReport:"Import report",reportOk:"verses imported",reportDup:"duplicates (later one kept)",reportBad:"lines not recognised",reportMissing:"books with missing verses",reportExamples:"Examples not recognised:",saveCustom:"Save translation",rename:"Rename",exportCustom:"Export file",deleteCustom:"Delete",customSaved:"Custom translation saved.",customDeleted:"Custom translation deleted.",noCustom:"No custom translations yet.",guideBible:"Bible study",guideCustom:"Add your own translation",guideBibleBody:"1. Quick jump: type “約3:16” or “John 3:16” and tap Go.\n2. Search verses: type a keyword; Traditional and Simplified both work. You can search this translation or all translations.\n3. Favourites / Recent: save passages you use often; recent passages you added are remembered.\n4. Parallel: see the same verses in two translations side by side, and add bilingual slides to the playlist.\n5. Copy / Share: copy the chosen passage as text to paste or share.\n\nAll of this works offline.",guideCustomBody:"If your church has a licensed translation, you can add it yourself:\n1. In the Bible tab tap “Custom translations”, then “Add custom translation”.\n2. Give it a name, read the copyright note, then choose your file. Formats: text (one verse per line, e.g. 創世記 1:1 經文）, CSV, JSON or USFM. Templates can be downloaded in the app.\n3. Check the import report: how many verses came in, duplicates, lines not recognised, and which books have missing verses. Incomplete is fine — missing verses are marked, never filled in.\n4. Your translation then appears in the Translation list. You can rename, export or delete it any time. It is stored only on this device and included in backup export.",
  exportImagesHint:'Saves each playlist slide as a PNG (zip). On iPad, unzip in Files, then save to Photos.'},
 'zh-Hant':{playlist:'播放清單',allFiles:'全部檔案',bible:'聖經',settings:'設定',more:'更多',
  edit:'編輯',done:'完成',search:'搜尋',black:'黑屏',cancel:'取消',save:'儲存',delete:'刪除',
@@ -58,6 +59,7 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  helpBody:'1. AirPlay：由右上角向下滑開控制中心，撳「螢幕鏡像輸出」，揀你嘅 Apple TV，再返嚟呢度。（揀 Apple TV 要喺 iOS 做，WebApp 唔可以代你揀。）\n2. HDMI：用 HDMI 轉接器／線接電視或投影機，iPad 會自動鏡像。\n3. 喺播放清單撳下方投影片，再撳左上螢幕圖示全屏播放。撳右／左、滑動或方向鍵轉頁；黑屏掣可即時黑屏。播放期間會盡量保持螢幕長亮，唔會中途熄屏（視乎瀏覽器支援）。轉頁只會極短暫顯示細小頁數，唔會彈完整控制列；長按畫面任何位置，或者雙撳畫面中央，先會顯示完整控制（上一頁／黑屏／下一頁／退出）1.5 秒——撳「退出」離開播放模式（有鍵盤亦可撳 Esc）。\n\nWebApp 界線：鏡像模式 iPad 同電視顯示同一畫面，所以要全屏播放，電視先至只見投影片；唔可以好似原生 App 咁 iPad 顯示控制、電視只出投影片。WebApp 亦唔可以改投影機解像度；如畫面唔填滿，請調校電視／投影機比例，或喺設定改輸出比例。',
  splitScreen:'延伸屏幕',phoneRemote:'手機遙控',control:'控制',current:'目前投影片',nextUp:'下一頁',prevSlide:'上一頁',nextSlide:'下一頁',openPresentWindow:'開啟投影片視窗',backToPlaylist:'返回播放清單',jumpTo:'跳去',slideN:'第',remoteWaiting:'等候手機連接…',remoteConnected:'手機遙控已連接',remoteDisconnected:'遙控已斷開',disconnectRemote:'斷開遙控',pairingCode:'配對碼',scanQr:'用手機相機掃描即可遙控呢次投影，唔使註冊帳戶。',enterCode:'輸入配對碼',connect:'連接',connecting:'連接中…',connFailed:'連接唔到。請檢查配對碼，並確認兩部裝置都上到網，再試一次。',acceptRemote:'有一部手機想遙控呢次投影，允許嗎？',allow:'允許',deny:'拒絕',remoteExpired:'配對碼已過期，請產生新碼。',newCode:'新配對碼',remoteNote:'遙控需要兩部裝置都上到互聯網。配對只經免費 PeerJS 雲端 broker 做信令；投影片內容經加密點對點 WebRTC 通道傳送（直連唔通時先經 TURN 中繼，仍然加密）。遙控只可以轉頁／黑屏／跳頁，唔可以改檔案或匯出。配對碼未用 10 分鐘後過期；斷開即時失效。',splitHelp:'延伸屏幕（分開畫面）：\n1. 用 HDMI 接電視／投影機，或者用支援延伸屏幕嘅 AirPlay（Stage Manager iPad：M1 或之後嘅 iPad Pro／Air）。\n2. 撳下面「開啟投影片視窗」，會開一個只有投影片嘅乾淨視窗。\n3. 將該視窗拖去電視／投影機屏幕並全屏；呢個視窗留喺 iPad 做控制：目前投影片、下一頁、轉頁、黑屏、跳去指定歌曲。\n\n冇 Stage Manager 嘅舊 iPad 唔可以延伸屏幕，請改用手機遙控，或者鏡像加全屏播放。',remoteHelp:'手機遙控：\n1. iPad 照常全屏播放（AirPlay 鏡像或 HDMI）。\n2. 撳「手機遙控」，用手機相機掃 QR code（或者喺手機開呢個程式輸入配對碼）。\n3. 喺 iPad 允許連接。手機可以轉頁、黑屏、退出播放、跳去任何歌曲／頁，並睇到目前同下一頁。\n\n兩部裝置配對時需要互聯網（信令經 PeerJS 雲端；內容加密點對點傳送）。如教會 Wi-Fi 封鎖裝置之間通訊，手機改用流動數據，或者直接撳 iPad 控制。完全冇互聯網就用 iPad 本身控制。',presentWindow:'投影片視窗',waitingSync:'等候控制視窗…',remoteTitle:'手機遙控',hostGone:'投影已結束或已斷開。',retry:'重試',
  guide:'使用簡介',guideSplit:'分開畫面 — 延伸屏幕',guideRemote:'分開畫面 — 手機遙控',guideAirplay:'AirPlay／HDMI（鏡像）',
+ quickJump:"快速跳轉",quickJumpHint:"例如：約3:16",go:"前往",refNotFound:"認唔到呢個出處，試下「約3:16」。",searchVerses:"搜尋經文",searchHint:"關鍵字（繁簡都搜到）",searchScope:"搜尋範圍",thisTranslation:"呢個譯本",allTranslations:"全部譯本",searching:"搜尋中…",noResults:"搵唔到經文。",resultsShown:"個結果（首 100 個）",favorites:"收藏",recent:"最近用過",addFavorite:"★ 收藏呢段經文",removeFavorite:"移除收藏",noFavorites:"未有收藏。揀好經文後撳「收藏呢段經文」。",noRecent:"未有記錄。加入播放清單嘅經文會出現喺度。",parallel:"平行對照",parallelWith:"對照譯本",addBilingual:"+ 雙語投影片加入播放清單",copyShare:"複製／分享",copied:"已複製。",customBible:"自訂譯本",addCustom:"加入自訂譯本",customName:"譯本名稱（例如教會已獲授權譯本）",customCopyright:"只可加入你有權使用嘅經文（例如教會已獲授權嘅譯本）。經文只存喺呢部裝置，程式唔會上傳或分享。",chooseFile:"揀檔案（.txt／.csv／.json／.usfm）",downloadTemplate:"下載範本",templateTxt:"文字範本（.txt）",templateCsv:"CSV 範本（.csv）",customHelp:"檔案格式（自動辨認）：\n1. 文字，逐行一節：\n創世記 1:1 經文文字\nGEN 1:1 verse text\n約翰福音 3:16 經文文字\n2. CSV：書卷,章,節,經文\n3. JSON：[{\"book\":\"GEN\",\"chapter\":1,\"verse\":1,\"text\":\"...\"}] 或巢狀 {\"GEN\":{\"1\":{\"1\":\"...\"}}}\n4. USFM：\\id GEN、\\c 1、\\v 1 經文\n\n唔完整都得——缺節會誠實標示，唔會填假經文。",importReport:"匯入檢查報告",reportOk:"節成功匯入",reportDup:"節重複（保留後者）",reportBad:"行無法辨認",reportMissing:"卷有缺節",reportExamples:"無法辨認例子：",saveCustom:"儲存譯本",rename:"改名",exportCustom:"匯出檔案",deleteCustom:"刪除",customSaved:"自訂譯本已儲存。",customDeleted:"自訂譯本已刪除。",noCustom:"未有自訂譯本。",guideBible:"查經功能",guideCustom:"手動加入自訂譯本",guideBibleBody:"1. 快速跳轉：打「約3:16」或「John 3:16」，撳前往。\n2. 搜尋經文：打關鍵字，繁體簡體都搜到；可搜呢個譯本或全部譯本。\n3. 收藏／最近用過：常用經文收藏起嚟；加入過播放清單嘅經文會自動記住。\n4. 平行對照：同一段經文兩個譯本並排睇，仲可一併加入播放清單出雙語投影片。\n5. 複製／分享：將揀好嘅經文複製成文字貼上或分享。\n\n以上全部離線可用。",guideCustomBody:"教會有已獲授權嘅譯本，可以自己加入：\n1. 聖經頁撳「自訂譯本」，再撳「加入自訂譯本」。\n2. 改個名、睇版權提示、揀檔案。格式：文字（逐行一節，例如「創世記 1:1 經文」）、CSV、JSON 或 USFM；程式內有範本下載。\n3. 睇匯入檢查報告：成功幾多節、重複、無法辨認行數、邊啲書卷有缺節。唔完整都得，缺節會標示，唔填假經文。\n4. 譯本會出現喺 Translation 下拉清單，可隨時改名、匯出、刪除。只存喺呢部裝置，備份匯出會包括在內。",
  exportImagesHint:'將播放清單每頁存成 PNG（zip）。喺 iPad 用「檔案」解壓，再存入相簿。'},
 'zh-Hans':{playlist:'播放列表',allFiles:'全部文件',bible:'圣经',settings:'设置',more:'更多',
  edit:'编辑',done:'完成',search:'搜索',black:'黑屏',cancel:'取消',save:'保存',delete:'删除',
@@ -84,6 +86,7 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  helpBody:'1. AirPlay：从右上角向下滑开控制中心，点「屏幕镜像」，选择你的 Apple TV，再回到这里。（选择 Apple TV 要在 iOS 做，WebApp 不能代你选。）\n2. HDMI：用 HDMI 适配器／线连接电视或投影机，iPad 会自动镜像。\n3. 在播放列表点下方幻灯片，再点左上屏幕图标全屏播放。点右／左、滑动或方向键翻页；黑屏按钮可即时黑屏。播放期间会尽量保持屏幕常亮，不会中途熄屏（视乎浏览器支持）。翻页只会极短暂显示细小页数，不会弹完整控制栏；长按画面任何位置，或者双击画面中央，才会显示完整控制（上一页／黑屏／下一页／退出）1.5 秒——点「退出」离开播放模式（有键盘也可按 Esc）。\n\nWebApp 界线：镜像模式 iPad 与电视显示同一画面，所以要全屏播放，电视才只见幻灯片；不能像原生 App 那样 iPad 显示控制、电视只出幻灯片。WebApp 也不能更改投影机分辨率；如画面未填满，请调整电视／投影机比例，或在设置更改输出比例。',
  splitScreen:'延伸屏幕',phoneRemote:'手机遥控',control:'控制',current:'当前幻灯片',nextUp:'下一页',prevSlide:'上一页',nextSlide:'下一页',openPresentWindow:'打开幻灯片窗口',backToPlaylist:'返回播放列表',jumpTo:'跳到',slideN:'第',remoteWaiting:'等待手机连接…',remoteConnected:'手机遥控已连接',remoteDisconnected:'遥控已断开',disconnectRemote:'断开遥控',pairingCode:'配对码',scanQr:'用手机相机扫描即可遥控这次投影，无需注册账户。',enterCode:'输入配对码',connect:'连接',connecting:'连接中…',connFailed:'无法连接。请检查配对码，并确认两部设备都能上网，再试一次。',acceptRemote:'有一部手机想遥控这次投影，允许吗？',allow:'允许',deny:'拒绝',remoteExpired:'配对码已过期，请生成新码。',newCode:'新配对码',remoteNote:'遥控需要两部设备都能上互联网。配对只经免费 PeerJS 云端 broker 做信令；幻灯片内容经加密点对点 WebRTC 通道传送（直连不通时才经 TURN 中继，仍然加密）。遥控只可以翻页／黑屏／跳页，不可以改文件或导出。配对码未用 10 分钟后过期；断开即时失效。',splitHelp:'延伸屏幕（分开画面）：\n1. 用 HDMI 接电视／投影机，或者用支持延伸屏幕的 AirPlay（Stage Manager iPad：M1 或之后的 iPad Pro／Air）。\n2. 点下面「打开幻灯片窗口」，会开一个只有幻灯片的干净窗口。\n3. 将该窗口拖到电视／投影机屏幕并全屏；这个窗口留在 iPad 做控制：当前幻灯片、下一页、翻页、黑屏、跳到指定歌曲。\n\n没有 Stage Manager 的旧 iPad 不能延伸屏幕，请改用手机遥控，或者镜像加全屏播放。',remoteHelp:'手机遥控：\n1. iPad 照常全屏播放（AirPlay 镜像或 HDMI）。\n2. 点「手机遥控」，用手机相机扫 QR code（或者在手机打开这个程式输入配对码）。\n3. 在 iPad 允许连接。手机可以翻页、黑屏、退出播放、跳到任何歌曲／页，并看到当前和下一页。\n\n两部设备配对时需要互联网（信令经 PeerJS 云端；内容加密点对点传送）。如教会 Wi-Fi 封锁设备之间通讯，手机改用移动数据，或者直接点 iPad 控制。完全没有互联网就用 iPad 本身控制。',presentWindow:'幻灯片窗口',waitingSync:'等待控制窗口…',remoteTitle:'手机遥控',hostGone:'投影已结束或已断开。',retry:'重试',
  guide:'使用简介',guideSplit:'分开画面 — 延伸屏幕',guideRemote:'分开画面 — 手机遥控',guideAirplay:'AirPlay／HDMI（镜像）',
+ quickJump:"快速跳转",quickJumpHint:"例如：约3:16",go:"前往",refNotFound:"认不到这个出处，试下「约3:16」。",searchVerses:"搜索经文",searchHint:"关键词（繁简都搜到）",searchScope:"搜索范围",thisTranslation:"这个译本",allTranslations:"全部译本",searching:"搜索中…",noResults:"找不到经文。",resultsShown:"个结果（首 100 个）",favorites:"收藏",recent:"最近用过",addFavorite:"★ 收藏这段经文",removeFavorite:"移除收藏",noFavorites:"未有收藏。选好经文后点「收藏这段经文」。",noRecent:"未有记录。加入播放列表的经文会出现在这里。",parallel:"平行对照",parallelWith:"对照译本",addBilingual:"+ 双语幻灯片加入播放列表",copyShare:"复制／分享",copied:"已复制。",customBible:"自定义译本",addCustom:"加入自定义译本",customName:"译本名称（例如教会已获授权译本）",customCopyright:"只可加入你有权使用的经文（例如教会已获授权的译本）。经文只存在这部设备，程式不会上传或分享。",chooseFile:"选文件（.txt／.csv／.json／.usfm）",downloadTemplate:"下载范本",templateTxt:"文字范本（.txt）",templateCsv:"CSV 范本（.csv）",customHelp:"文件格式（自动辨认）：\n1. 文字，逐行一节：\n创世记 1:1 经文文字\nGEN 1:1 verse text\n约翰福音 3:16 经文文字\n2. CSV：书卷,章,节,经文\n3. JSON：[{\"book\":\"GEN\",\"chapter\":1,\"verse\":1,\"text\":\"...\"}] 或巢状 {\"GEN\":{\"1\":{\"1\":\"...\"}}}\n4. USFM：\\id GEN、\\c 1、\\v 1 经文\n\n不完整也行——缺节会诚实标示，不会填假经文。",importReport:"导入检查报告",reportOk:"节成功导入",reportDup:"节重复（保留后者）",reportBad:"行无法辨认",reportMissing:"卷有缺节",reportExamples:"无法辨认例子：",saveCustom:"保存译本",rename:"改名",exportCustom:"导出文件",deleteCustom:"删除",customSaved:"自定义译本已保存。",customDeleted:"自定义译本已删除。",noCustom:"未有自定义译本。",guideBible:"查经功能",guideCustom:"手动加入自定义译本",guideBibleBody:"1. 快速跳转：打「约3:16」或「John 3:16」，点前往。\n2. 搜索经文：打关键词，繁体简体都搜到；可搜这个译本或全部译本。\n3. 收藏／最近用过：常用经文收藏起来；加入过播放列表的经文会自动记住。\n4. 平行对照：同一段经文两个译本并排看，还可一并加入播放列表出双语幻灯片。\n5. 复制／分享：将选好的经文复制成文字贴上或分享。\n\n以上全部离线可用。",guideCustomBody:"教会有已获授权的译本，可以自己加入：\n1. 圣经页点「自定义译本」，再点「加入自定义译本」。\n2. 改个名、看版权提示、选文件。格式：文字（逐行一节，例如「创世记 1:1 经文」）、CSV、JSON 或 USFM；程式内有范本下载。\n3. 看导入检查报告：成功多少节、重复、无法辨认行数、哪些书卷有缺节。不完整也行，缺节会标示，不填假经文。\n4. 译本会出现在 Translation 下拉列表，可随时改名、导出、删除。只存在这部设备，备份导出会包括在内。",
  exportImagesHint:'将播放列表每页存为 PNG（zip）。在 iPad 上用「文件」解压，再存入相簿。'}
 };
 var lang = new URLSearchParams(location.search).get('lang') ||
@@ -672,6 +675,10 @@ window.__BIBLE_BOOK__ = function (tr, code, data) {
   delete bibleWaiters[tr + '/' + code];
 };
 function loadBook(tr, code) {
+  if (isCustomTr(tr)) {
+    var c = customById(tr.slice(7));
+    return Promise.resolve((c && c.books && c.books[code]) || []);
+  }
   var key = tr + '/' + code;
   if (bibleCache[key]) return Promise.resolve(bibleCache[key]);
   return new Promise(function (resolve, reject) {
@@ -683,8 +690,15 @@ function loadBook(tr, code) {
   });
 }
 function bibleCounts() {
-  return window.BIBLE_INDEX.translations[state.bible.translation]
-    .verseCounts[state.bible.book] || [];
+  var tr = state.bible.translation;
+  if (isCustomTr(tr)) {
+    var c = customById(tr.slice(7));
+    var data = (c && c.books && c.books[state.bible.book]) || [];
+    return data.map(function (chap) { return chap.length; });
+  }
+  var entry = window.BIBLE_INDEX.translations[tr] ||
+    window.BIBLE_INDEX.translations.CUVT;
+  return entry.verseCounts[state.bible.book] || [];
 }
 function clampBible() {
   var b = state.bible, counts = bibleCounts();
@@ -769,11 +783,7 @@ function renderBible(app) {
       h('div', { 'class': 'fcontrol' }, [preview])
     ]),
     formRow(t('translation'), [pickSelect(
-      [['CUVT', '和合本（繁體）'],
-       ['CUVS', '和合本（简体）'],
-       ['ASV', 'ASV - American Standard Version'],
-       ['KJV', 'KJV - King James Version'],
-       ['WEB', 'WEB - World English Bible']],
+      translationOptions(),
       b.translation, upd(function (v) { b.translation = v; }), t('translation'))]),
     h('div', { 'class': 'form-row' }, [
       h('div', { 'class': 'flabel' }),
@@ -784,7 +794,414 @@ function renderBible(app) {
     ])
   ]);
   app.appendChild(col);
+  ensureBibleState();
+  var jumpInput = h('input', { 'class': 'study-input', type: 'search',
+    placeholder: t('quickJumpHint'), 'aria-label': t('quickJump') });
+  function doJump() {
+    var ref = Core.parseRef(jumpInput.value);
+    if (!ref) { toast(t('refNotFound')); return; }
+    setBibleSelection(ref.book, ref.chapter, ref.verse, ref.endVerse);
+  }
+  jumpInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') doJump();
+  });
+  function toolBtn(label, fn) {
+    return h('button', { 'class': 'study-btn', text: label, onclick: fn });
+  }
+  app.appendChild(h('div', { 'class': 'study-tools' }, [
+    h('div', { 'class': 'study-row' }, [jumpInput,
+      h('button', { 'class': 'study-btn', text: t('go'), onclick: doJump })]),
+    h('div', { 'class': 'study-grid' }, [
+      toolBtn(t('searchVerses'), openSearch),
+      toolBtn(t('favorites'), openFavorites),
+      toolBtn(t('recent'), openRecent),
+      toolBtn(t('parallel'), openParallel),
+      toolBtn(t('copyShare'), copyPassage),
+      toolBtn(t('customBible'), openCustomList),
+      toolBtn(t('addFavorite'), function () {
+        ensureBibleState();
+        var p = currentPassage(), k = passageKey(p);
+        if (!state.bibleFavs.some(function (x) { return passageKey(x) === k; })) {
+          state.bibleFavs.unshift(p);
+        }
+        save(); toast(t('favorites') + ': ' + p.label);
+      })
+    ])
+  ]));
 }
+
+/* ---------------- Bible study + custom translations (v1.3.0) ---------------- */
+var BUILTIN_TR = [
+  ['CUVT', '和合本（繁體）'], ['CUVS', '和合本（简体）'],
+  ['WENLI', '文理和合本'], ['WDV', '文理委辦譯本'],
+  ['SSEWB', '施約瑟淺文理譯本'],
+  ['ASV', 'ASV - American Standard Version'],
+  ['KJV', 'KJV - King James Version'], ['WEB', 'WEB - World English Bible']
+];
+function customList() { return state.customBibles || (state.customBibles = []); }
+function customById(id) {
+  return customList().filter(function (c) { return c.id === id; })[0];
+}
+function isCustomTr(tr) { return String(tr).indexOf('custom:') === 0; }
+function translationOptions() {
+  return BUILTIN_TR.concat(customList().map(function (c) {
+    return ['custom:' + c.id, c.name];
+  }));
+}
+function translationName(tr) {
+  var o = translationOptions().filter(function (x) { return x[0] === tr; })[0];
+  return o ? o[1] : tr;
+}
+function ensureBibleState() {
+  if (!state.bibleFavs) state.bibleFavs = [];
+  if (!state.bibleRecent) state.bibleRecent = [];
+  customList();
+  if (isCustomTr(state.bible.translation) &&
+      !customById(state.bible.translation.slice(7))) {
+    state.bible.translation = 'CUVT';
+  }
+}
+function setBibleSelection(book, ch, v, ev, tr) {
+  var b = state.bible;
+  if (tr) b.translation = tr;
+  b.book = book; b.startCh = b.endCh = ch; b.startV = v; b.endV = ev || v;
+  clampBible(); save(); closeSheet(); render();
+}
+function passageKey(p) {
+  return [p.translation, p.book, p.startCh, p.startV, p.endCh, p.endV].join('|');
+}
+function currentPassage() {
+  var b = state.bible;
+  return { translation: b.translation, book: b.book, startCh: b.startCh,
+           startV: b.startV, endCh: b.endCh, endV: b.endV,
+           label: bibleRefLabel() + ' (' + translationName(b.translation) + ')' };
+}
+function rememberRecent() {
+  ensureBibleState();
+  var p = currentPassage(), k = passageKey(p);
+  state.bibleRecent = [p].concat(state.bibleRecent.filter(function (x) {
+    return passageKey(x) !== k;
+  })).slice(0, 20);
+}
+function passageRow(p, extra) {
+  return h('div', { 'class': 'passage-row' }, [
+    h('button', { 'class': 'passage-main', onclick: function () {
+      setBibleSelection(p.book, p.startCh, p.startV, p.endV, p.translation);
+    } }, [h('div', { 'class': 'passage-label', text: p.label })]),
+    extra || null
+  ]);
+}
+function sheetShell(title, children) {
+  return h('div', { 'class': 'study-sheet' },
+    [h('h2', { text: title })].concat(children).concat([
+      h('button', { 'class': 'wide-btn', text: t('done'), onclick: closeSheet })
+    ]));
+}
+function openFavorites() {
+  ensureBibleState();
+  var rows = state.bibleFavs.length ? state.bibleFavs.map(function (p) {
+    return passageRow(p, h('button', { 'class': 'passage-x', text: '✕',
+      'aria-label': t('removeFavorite'), onclick: function () {
+        state.bibleFavs = state.bibleFavs.filter(function (x) {
+          return passageKey(x) !== passageKey(p);
+        });
+        save(); openFavorites();
+      } }));
+  }) : [h('div', { 'class': 'note', text: t('noFavorites') })];
+  openSheet(sheetShell(t('favorites'), rows));
+}
+function openRecent() {
+  ensureBibleState();
+  var rows = state.bibleRecent.length ? state.bibleRecent.map(function (p) {
+    return passageRow(p);
+  }) : [h('div', { 'class': 'note', text: t('noRecent') })];
+  openSheet(sheetShell(t('recent'), rows));
+}
+function openSearch() {
+  var input = h('input', { 'class': 'study-input', type: 'search',
+    placeholder: t('searchHint'), 'aria-label': t('searchVerses') });
+  var scope = h('select', { 'class': 'study-select', 'aria-label': t('searchScope') }, [
+    h('option', { value: 'one', text: t('thisTranslation') }),
+    h('option', { value: 'all', text: t('allTranslations') })
+  ]);
+  var status = h('div', { 'class': 'note' });
+  var results = h('div', { 'class': 'search-results' });
+  function run() {
+    var q = input.value.trim();
+    if (!q) return;
+    var ref = Core.parseRef(q);
+    if (ref) {
+      setBibleSelection(ref.book, ref.chapter, ref.verse, ref.endVerse);
+      return;
+    }
+    var trs = scope.value === 'all'
+      ? translationOptions().map(function (o) { return o[0]; })
+      : [state.bible.translation];
+    status.textContent = t('searching');
+    results.innerHTML = '';
+    var found = [], chain = Promise.resolve();
+    trs.forEach(function (tr) {
+      window.BIBLE_INDEX.books.forEach(function (bk) {
+        chain = chain.then(function () {
+          if (found.length >= 100) return;
+          return loadBook(tr, bk.code).then(function (data) {
+            (data || []).forEach(function (chap, ci) {
+              (chap || []).forEach(function (text, vi) {
+                if (found.length < 100 && Core.verseMatches(text, q)) {
+                  found.push({ tr: tr, book: bk.code, ch: ci + 1,
+                               v: vi + 1, text: text });
+                }
+              });
+            });
+          }).catch(function () {});
+        });
+      });
+    });
+    chain.then(function () {
+      status.textContent = found.length
+        ? found.length + ' ' + t('resultsShown') : t('noResults');
+      found.forEach(function (r) {
+        results.appendChild(h('button', { 'class': 'search-hit',
+          onclick: function () {
+            setBibleSelection(r.book, r.ch, r.v, r.v, r.tr);
+          } }, [
+          h('div', { 'class': 'hit-ref',
+            text: bookName(r.book) + ' ' + r.ch + ':' + r.v +
+                  ' (' + translationName(r.tr) + ')' }),
+          h('div', { 'class': 'hit-text', text: r.text })
+        ]));
+      });
+    });
+  }
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') run();
+  });
+  openSheet(sheetShell(t('searchVerses'), [
+    input,
+    h('div', { 'class': 'study-row' }, [scope,
+      h('button', { 'class': 'study-btn', text: t('searchVerses'), onclick: run })]),
+    status, results
+  ]));
+  setTimeout(function () { input.focus(); }, 50);
+}
+function openParallel() {
+  var b = state.bible;
+  var other = /^(CUV|WENLI|WDV|SSEWB|custom)/.test(b.translation) ? 'WEB' : 'CUVT';
+  var sel = h('select', { 'class': 'study-select', 'aria-label': t('parallelWith') });
+  translationOptions().forEach(function (o) {
+    var opt = h('option', { value: o[0], text: o[1] });
+    if (o[0] === other) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  var body = h('div', { 'class': 'parallel-body' },
+    [h('div', { 'class': 'note', text: t('loading') })]);
+  var pair = null;
+  function draw() {
+    other = sel.value;
+    Promise.all([loadBook(b.translation, b.book), loadBook(other, b.book)])
+      .then(function (datas) {
+        var saved = b.translation;
+        var versesA = collectBibleVerses(datas[0]);
+        var versesB = collectBibleVerses(datas[1]);
+        pair = { a: versesA, b: versesB, other: other };
+        body.innerHTML = '';
+        body.appendChild(h('div', { 'class': 'parallel-head' }, [
+          h('div', { text: translationName(saved) }),
+          h('div', { text: translationName(other) })
+        ]));
+        versesA.forEach(function (va, i) {
+          var vb = versesB[i] || { text: t('verseMissing') };
+          body.appendChild(h('div', { 'class': 'parallel-row' }, [
+            h('div', { text: va.ch + ':' + va.n + ' ' + va.text }),
+            h('div', { text: va.ch + ':' + va.n + ' ' + vb.text })
+          ]));
+        });
+      }).catch(function () {
+        body.innerHTML = '';
+        body.appendChild(h('div', { 'class': 'note', text: t('fileError') }));
+      });
+  }
+  sel.addEventListener('change', draw);
+  draw();
+  openSheet(sheetShell(t('parallel') + ' · ' + bibleRefLabel(), [
+    h('div', { 'class': 'study-row' }, [
+      h('span', { text: t('parallelWith') }), sel]),
+    body,
+    h('button', { 'class': 'wide-btn', text: t('addBilingual'),
+      onclick: function () {
+        if (!pair) return;
+        var verses = pair.a.map(function (va, i) {
+          var vb = pair.b[i] || { text: t('verseMissing') };
+          return { n: va.n, ch: va.ch, ref: va.ref,
+                   text: va.text + '\n' + vb.text };
+        });
+        var f = { id: Core.uid(), type: 'bible', title: bibleRefLabel(),
+          translation: b.translation + '+' + pair.other, book: b.book,
+          bookName: bookName(b.book), chapter: b.startCh,
+          from: b.startV, to: b.endV, verses: verses };
+        state.files.push(f);
+        state.playlist.push({ id: Core.uid(), fileId: f.id });
+        rememberRecent(); save(); closeSheet();
+        toast(t('addedToPlaylist') + ': ' + f.title);
+      } })
+  ]));
+}
+function copyPassage() {
+  var b = state.bible;
+  loadBook(b.translation, b.book).then(function (data) {
+    var text = bibleRefLabel() + ' (' + translationName(b.translation) + ')\n' +
+      collectBibleVerses(data).map(function (v) {
+        return v.ch + ':' + v.n + ' ' + v.text;
+      }).join('\n');
+    if (navigator.share) {
+      navigator.share({ text: text }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(t('copied'));
+      });
+    } else {
+      openSheet(sheetShell(t('copyShare'), [
+        h('textarea', { 'class': 'study-textarea', readonly: 'readonly' },
+          [text])
+      ]));
+    }
+  }).catch(function () { toast(t('fileError')); });
+}
+function templateText() {
+  return '# Presenter custom translation template — one verse per line\n' +
+    '# 書卷 章:節 經文 / Book chapter:verse text\n' +
+    '創世記 1:1 起初，神創造天地。\n' +
+    '創世記 1:2 地是空虛混沌，淵面黑暗；神的靈運行在水面上。\n' +
+    'GEN 1:3 And God said, Let there be light: and there was light.\n' +
+    '約翰福音 3:16 神愛世人，甚至將他的獨生子賜給他們，叫一切信他的，不至滅亡，反得永生。\n';
+}
+function templateCsv() {
+  return 'book,chapter,verse,text\n' +
+    'GEN,1,1,"起初，神創造天地。"\n' +
+    'JHN,3,16,"神愛世人，甚至將他的獨生子賜給他們"\n';
+}
+function openCustomList() {
+  ensureBibleState();
+  var rows = customList().length ? customList().map(function (c) {
+    var count = 0;
+    Object.keys(c.books || {}).forEach(function (code) {
+      c.books[code].forEach(function (chap) {
+        chap.forEach(function (v) { if (v) count++; });
+      });
+    });
+    return h('div', { 'class': 'custom-row' }, [
+      h('div', { 'class': 'custom-name', text: c.name + ' · ' + count }),
+      h('div', { 'class': 'study-row' }, [
+        h('button', { 'class': 'study-btn', text: t('rename'), onclick: function () {
+          var input = h('input', { 'class': 'study-input', value: c.name,
+            'aria-label': t('rename') });
+          openSheet(sheetShell(t('rename'), [input,
+            h('button', { 'class': 'wide-btn', text: t('save'), onclick: function () {
+              if (input.value.trim()) c.name = input.value.trim();
+              save(); openCustomList();
+            } })]));
+        } }),
+        h('button', { 'class': 'study-btn', text: t('exportCustom'), onclick: function () {
+          var lines = [];
+          Core.BOOKS.forEach(function (bk) {
+            ((c.books || {})[bk[0]] || []).forEach(function (chap, ci) {
+              chap.forEach(function (v, vi) {
+                if (v) lines.push(bk[0] + ' ' + (ci + 1) + ':' + (vi + 1) + ' ' + v);
+              });
+            });
+          });
+          download(new Blob([lines.join('\n') + '\n'], { type: 'text/plain' }),
+            Core.safeFilename(c.name) + '.txt');
+        } }),
+        h('button', { 'class': 'study-btn danger', text: t('deleteCustom'),
+          onclick: function () {
+            state.customBibles = customList().filter(function (x) {
+              return x.id !== c.id;
+            });
+            ensureBibleState(); save(); openCustomList();
+            toast(t('customDeleted'));
+          } })
+      ])
+    ]);
+  }) : [h('div', { 'class': 'note', text: t('noCustom') })];
+  openSheet(sheetShell(t('customBible'), rows.concat([
+    h('button', { 'class': 'wide-btn', text: '+ ' + t('addCustom'),
+      onclick: openAddCustom })
+  ])));
+}
+function openAddCustom() {
+  var nameInput = h('input', { 'class': 'study-input',
+    placeholder: t('customName'), 'aria-label': t('customName') });
+  var reportBox = h('div', { 'class': 'import-report' });
+  var pending = null;
+  function choose() {
+    pickFile('.txt,.csv,.json,.usfm,.sfm,text/plain,text/csv,application/json',
+      false, function (files) {
+        files[0].text().then(function (raw) {
+          var parsed = Core.parseCustomTranslation(raw);
+          var std = window.BIBLE_INDEX.translations.CUVT.verseCounts;
+          var booksData = Core.materializeCustom(parsed.verses, std);
+          var missingBooks = 0, missingVerses = 0;
+          Object.keys(std).forEach(function (code) {
+            var mine = booksData[code] || [], miss = 0;
+            std[code].forEach(function (vc, ci) {
+              for (var v = 0; v < vc; v++) {
+                if (!mine[ci] || !mine[ci][v]) miss++;
+              }
+            });
+            if (miss) { missingBooks++; missingVerses += miss; }
+          });
+          pending = { books: booksData };
+          if (!nameInput.value.trim()) {
+            nameInput.value = files[0].name.replace(/\.[^.]+$/, '');
+          }
+          reportBox.innerHTML = '';
+          reportBox.appendChild(h('h3', { text: t('importReport') +
+            ' (' + parsed.format.toUpperCase() + ')' }));
+          reportBox.appendChild(h('div', { 'class': 'note', text:
+            parsed.report.ok + ' ' + t('reportOk') + ' · ' +
+            parsed.report.duplicates + ' ' + t('reportDup') + ' · ' +
+            parsed.report.unrecognized + ' ' + t('reportBad') + ' · ' +
+            missingBooks + ' ' + t('reportMissing') +
+            ' (' + missingVerses + ')' }));
+          if (parsed.report.examples.length) {
+            reportBox.appendChild(h('div', { 'class': 'note', text:
+              t('reportExamples') + '\n' +
+              parsed.report.examples.join('\n') }));
+          }
+          saveBtn.disabled = !parsed.report.ok;
+        }).catch(function () { toast(t('fileError')); });
+      });
+  }
+  var saveBtn = h('button', { 'class': 'wide-btn', text: t('saveCustom'),
+    disabled: 'disabled', onclick: function () {
+      if (!pending) return;
+      var c = { id: Core.uid(),
+        name: nameInput.value.trim() || t('customBible'),
+        books: pending.books };
+      customList().push(c);
+      state.bible.translation = 'custom:' + c.id;
+      save(); closeSheet(); render(); toast(t('customSaved'));
+    } });
+  openSheet(sheetShell(t('addCustom'), [
+    nameInput,
+    h('div', { 'class': 'note warn', text: t('customCopyright') }),
+    h('div', { 'class': 'note', text: t('customHelp') }),
+    h('div', { 'class': 'study-row' }, [
+      h('button', { 'class': 'study-btn', text: t('templateTxt'), onclick: function () {
+        download(new Blob([templateText()], { type: 'text/plain' }),
+          'custom-bible-template.txt');
+      } }),
+      h('button', { 'class': 'study-btn', text: t('templateCsv'), onclick: function () {
+        download(new Blob([templateCsv()], { type: 'text/csv' }),
+          'custom-bible-template.csv');
+      } })
+    ]),
+    h('button', { 'class': 'wide-btn', text: t('chooseFile'), onclick: choose }),
+    reportBox, saveBtn
+  ]));
+}
+
 function addBibleToPlaylist() {
   var b = state.bible;
   loadBook(b.translation, b.book).then(function (data) {
@@ -794,6 +1211,7 @@ function addBibleToPlaylist() {
       verses: collectBibleVerses(data) };
     state.files.push(f);
     state.playlist.push({ id: Core.uid(), fileId: f.id });
+    rememberRecent();
     save(); toast(t('addedToPlaylist') + ': ' + f.title);
   }).catch(function () { toast(t('fileError')); });
 }
@@ -897,6 +1315,8 @@ function openGuide() {
     h('h2', { text: t('guide') }),
     section(t('guideSplit'), t('splitHelp')),
     section(t('guideRemote'), t('remoteHelp') + '\n\n' + t('remoteNote')),
+    section(t('guideBible'), t('guideBibleBody')),
+    section(t('guideCustom'), t('guideCustomBody')),
     section(t('guideAirplay'), t('helpBody')),
     h('button', { 'class': 'wide-btn', text: t('done'), onclick: closeSheet })
   ]));
@@ -933,6 +1353,9 @@ function renderMore(app) {
           state.files = s.files; state.playlist = s.playlist || [];
           state.settings = Object.assign(Core.defaultSettings(), s.settings);
           if (s.bible) state.bible = s.bible;
+          state.customBibles = s.customBibles || [];
+          state.bibleFavs = s.bibleFavs || [];
+          state.bibleRecent = s.bibleRecent || [];
           save(); render(); toast(t('imported'));
         }).catch(function () { toast(t('fileError')); });
       });

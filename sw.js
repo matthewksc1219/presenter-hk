@@ -1,5 +1,5 @@
 /* Offline cache: app shell precached; Bible book files cached on first use. */
-var CACHE = 'presenter-replica-v1.2.0';
+var CACHE = 'presenter-replica-v1.3.0';
 var SHELL = ['./', 'index.html', 'style.css', 'core.js', 'app.js',
   'manifest.webmanifest', 'bible/index.js', 'vendor/qrcode.js', 'vendor/peerjs.min.js',
   'icons/icon.svg'];

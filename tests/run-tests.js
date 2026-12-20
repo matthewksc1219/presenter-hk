@@ -151,8 +151,8 @@ check('v1.2.0 split/remote wiring present, vendor libs local', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(app.includes("VERSION = '1.2.0'"));
-  assert.ok(sw.includes('presenter-replica-v1.2.0'));
+  assert.ok(app.includes("VERSION = '1.3.0'"));
+  assert.ok(sw.includes('presenter-replica-v1.3.0'));
   assert.ok(app.includes('BroadcastChannel'));
   assert.ok(app.includes('presenter-hk-'));
   assert.ok(idx.includes('vendor/peerjs.min.js') && idx.includes('vendor/qrcode.js'));
@@ -163,6 +163,41 @@ check('v1.2.0 split/remote wiring present, vendor libs local', () => {
   for (const k of ['splitScreen','phoneRemote','splitHelp','remoteHelp','remoteNote']) {
     assert.strictEqual(app.split(k + ':').length - 1, 3, k + ' x3 languages');
   }
+});
+
+check('v1.3 parseRef Chinese/English/abbrev', () => {
+  assert.deepStrictEqual(Core.parseRef('約3:16'), {book:'JHN',chapter:3,verse:16,endVerse:16});
+  assert.deepStrictEqual(Core.parseRef('John 3:16-18'), {book:'JHN',chapter:3,verse:16,endVerse:18});
+  assert.deepStrictEqual(Core.parseRef('1 John 2:3'), {book:'1JN',chapter:2,verse:3,endVerse:3});
+  assert.strictEqual(Core.parseRef('詩23').book, 'PSA');
+  assert.strictEqual(Core.parseRef('約翰福音3章16節').verse, 16);
+  assert.strictEqual(Core.parseRef('nonsense'), null);
+});
+check('v1.3 search Traditional/Simplified cross-match', () => {
+  assert.ok(Core.verseMatches('神愛世人，甚至將他的獨生子賜給他們', '爱世人'));
+  assert.ok(Core.verseMatches('神爱世人', '愛世'));
+  assert.ok(!Core.verseMatches('神愛世人', '恨世'));
+});
+check('v1.3 custom translation txt/csv/json/usfm + report', () => {
+  let r = Core.parseCustomTranslation('創世記 1:1 起初神創造天地\nGEN 1:2 text\nbad line\n創世記 1:1 duplicate');
+  assert.strictEqual(r.format, 'txt');
+  assert.strictEqual(r.report.ok, 3);
+  assert.strictEqual(r.report.duplicates, 1);
+  assert.strictEqual(r.report.unrecognized, 1);
+  r = Core.parseCustomTranslation('book,chapter,verse,text\nGEN,1,1,"hello, world"');
+  assert.strictEqual(r.format, 'csv');
+  assert.strictEqual(r.verses.GEN[1][1], 'hello, world');
+  assert.strictEqual(r.report.unrecognized, 0);
+  r = Core.parseCustomTranslation(JSON.stringify([{book:'JHN',chapter:3,verse:16,text:'x'}]));
+  assert.strictEqual(r.format, 'json'); assert.strictEqual(r.report.ok, 1);
+  r = Core.parseCustomTranslation('{"GEN":{"1":{"1":"nested"}}}');
+  assert.strictEqual(r.verses.GEN[1][1], 'nested');
+  r = Core.parseCustomTranslation('\\id GEN\n\\c 1\n\\v 1 in the beginning\n\\v 2 second');
+  assert.strictEqual(r.format, 'usfm'); assert.strictEqual(r.report.ok, 2);
+  const books = Core.materializeCustom(r.verses, {GEN:[31,25]});
+  assert.strictEqual(books.GEN[0].length, 31);
+  assert.strictEqual(books.GEN[0][2], ''); // missing verse honest empty
+  assert.deepStrictEqual(Core.customCounts(books).GEN, [31,25]);
 });
 
 console.log('\n' + passed + ' tests passed');

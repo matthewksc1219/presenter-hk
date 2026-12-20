@@ -16,6 +16,7 @@ iPad 投影 App 啟發並原創重寫，唔隸屬、亦未獲原開發商認可�
 - **設定**：字體、大小、顏色、對齊、每頁行數、顯示標題、每頁節數、
   背景（純色／漸變／相片）、文字陰影，即時預覽
 - **更多**：使用簡介（逐步教學）、AirPlay／HDMI 說明、匯出投影片圖片、備份匯出／匯入、語言
+- **補足聖經（v1.3.0）**：新增文理和合本、文理委辦譯本、施約瑟淺文理譯本（連同和合本繁／簡、ASV／KJV／WEB 共 8 個內置譯本）；快速跳轉（打「約3:16」）、關鍵字搜尋（繁簡互通、可搜全部譯本）、收藏／最近用過、平行對照（雙語投影片加入播放清單）、複製／分享；手動加入自訂譯本（txt／csv／json／usfm 自動辨認、範本下載、匯入檢查報告、改名／刪除／匯出，只存裝置、備份包括在內）
 - **分開畫面（v1.2.0）**：延伸屏幕雙視窗（Stage Manager iPad：電視出投影片、iPad 做控制，睇目前＋下一頁）同手機遙控（掃 QR 配對，手機轉頁／黑屏／跳頁）。遙控需要互聯網：配對信令經免費 PeerJS 雲端 broker，內容經加密點對點 WebRTC 傳送；核心投影離線照用
 - 介面繁體中文／简体中文／English 即時切換並記住選擇；資料只存裝置
   （IndexedDB），核心功能離線可用，冇廣告、冇追蹤；只有手機遙控配對需要互聯網
@@ -38,6 +39,7 @@ iPad 投影 App 启发并原创重写，不隶属、亦未获原开发商认可�
   空白／黑屏、搜索、A–Z 索引、编辑删除
 - **圣经**：书卷／起始节／结束节／译本，和合本（繁体／简体，1919）
   与 ASV、KJV、WEB 共五译本全文（66 卷，公版文本，来源见 `docs/sources.md`）
+- **补足圣经（v1.3.0）**：新增文理和合本、文理委办译本、施约瑟浅文理译本（连同和合本繁／简、ASV／KJV／WEB 共 8 个内置译本）；快速跳转（打「约3:16」）、关键词搜索（繁简互通、可搜全部译本）、收藏／最近用过、平行对照（双语幻灯片加入播放列表）、复制／分享；手动加入自定义译本（txt／csv／json／usfm 自动辨认、范本下载、导入检查报告、改名／删除／导出，只存设备、备份包括在内）
 - **分开画面（v1.2.0）**：延伸屏幕双窗口（Stage Manager iPad：电视出幻灯片、iPad 做控制，看当前＋下一页）与手机遥控（扫 QR 配对，手机翻页／黑屏／跳页）。遥控需要互联网：配对信令经免费 PeerJS 云端 broker，内容经加密点对点 WebRTC 传送；核心投影离线照用
 - **设置**：字体、大小、颜色、对齐、每页行数、显示标题、每页节数、
   背景（纯色／渐变／照片）、文字阴影，实时预览
@@ -62,6 +64,7 @@ and uses none of the original code, logo or image assets.
   PowerPoint (.pptx), blank/black slides, search, A–Z index, edit/delete
 - **Bible** — Book / Start Verse / End Verse / Translation, full Chinese Union Version (1919, traditional/simplified), ASV, KJV
   and WEB text (66 books, public domain; see `docs/sources.md`)
+- **Bible study (v1.3.0)** — three more built-in translations （文理和合本， 文理委辦譯本， 施約瑟淺文理譯本； 8 total with CUV Traditional/Simplified and ASV/KJV/WEB); quick jump (“John 3:16”), keyword search (Traditional/Simplified cross-search, all translations), favourites/recent, parallel comparison with bilingual slides, copy/share; add your own custom translation (txt/csv/json/usfm auto-detected, templates, import report, rename/delete/export, on-device only, included in backup)
 - **Separate screens (v1.2.0)** — extended-display dual window (Stage Manager iPad: slides on TV, controller on iPad with current + next preview) and phone remote (scan QR to pair; turn pages / black out / jump from your phone). Remote needs internet: pairing signalling via the free PeerJS cloud broker, content over encrypted peer-to-peer WebRTC; core presentation works offline
 - **Settings** — font, size, colour, alignment, lines per slide,
   show title, verses per slide, background (color / fade / photos),
