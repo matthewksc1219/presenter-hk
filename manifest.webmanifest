@@ -1,7 +1,7 @@
 {
   "name": "Presenter HK",
   "short_name": "Presenter",
-  "description": "Playlist, lyrics (.txt), Bible verses (ASV/KJV/WEB) and slides for iPad projection over AirPlay or HDMI. Works offline, no ads.",
+  "description": "Playlist, lyrics (.txt), Bible verses (和合本繁/簡, ASV/KJV/WEB) and slides for iPad projection over AirPlay or HDMI. Works offline, no ads.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

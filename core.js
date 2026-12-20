@@ -35,6 +35,9 @@
     return slides;
   }
 
+  function translationLabel(tr) {
+    return (tr === 'CUVT' || tr === 'CUVS') ? '和合本' : tr;
+  }
   function verseRef(bookName, chapter, from, to) {
     return bookName + ' ' + chapter + ':' + from + (to > from ? '-' + to : '');
   }
@@ -65,7 +68,7 @@
           slides.push({
             kind: 'text', itemId: item.id,
             lines: g.map(function (v) { return v.text; }),
-            footer: footer(i === 0) || (ref + ' (' + item.translation + ')')
+            footer: footer(i === 0) || (ref + ' (' + translationLabel(item.translation) + ')')
           });
         });
       } else if (item.type === 'blank') {
@@ -96,7 +99,7 @@
 
   function itemTitle(item) {
     if (item.type === 'text') return item.title || 'Text';
-    if (item.type === 'bible') return verseRef(item.bookName, item.chapter, item.from, item.to) + ' (' + item.translation + ')';
+    if (item.type === 'bible') return verseRef(item.bookName, item.chapter, item.from, item.to) + ' (' + translationLabel(item.translation) + ')';
     if (item.type === 'blank') return 'Blank Slide';
     if (item.type === 'black') return 'Black Slide';
     if (item.type === 'image') return item.title || 'Photo';

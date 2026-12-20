@@ -74,6 +74,8 @@ check('bible index: 66 books, verse totals', () => {
   assert.strictEqual(BIBLE_INDEX.translations.ASV.totalVerses, 31086);
   assert.strictEqual(BIBLE_INDEX.translations.KJV.totalVerses, 31102);
   assert.strictEqual(BIBLE_INDEX.translations.WEB.totalVerses, 31098);
+  assert.strictEqual(BIBLE_INDEX.translations.CUVT.totalVerses, 31103);
+  assert.strictEqual(BIBLE_INDEX.translations.CUVS.totalVerses, 31103);
 });
 function loadBook(tr, code) {
   const src = fs.readFileSync(path.join(root, 'bible', tr, code + '.js'), 'utf8');
@@ -93,6 +95,30 @@ check('bible full text spot checks', () => {
     assert.ok(rev[21][20].length > 10, tr + ' Rev 22:21 present (end of Bible)');
     const jhn = loadBook(tr, 'JHN');
     assert.ok(/loved the world/i.test(jhn[2][15]), tr + ' John 3:16');
+  }
+});
+check('chinese union version full text spot checks', () => {
+  for (const tr of ['CUVT', 'CUVS']) {
+    assert.strictEqual(fs.readdirSync(path.join(root, 'bible', tr)).length, 66, tr + ' book files');
+    const gen = loadBook(tr, 'GEN');
+    assert.strictEqual(gen.length, 50, tr + ' Genesis chapters');
+    assert.ok(gen[0][0].includes(tr === 'CUVT' ? '起初' : '起初'), tr + ' Gen 1:1');
+    assert.ok(gen[0][0].includes(tr === 'CUVT' ? '創造天地' : '创造天地'), tr + ' Gen 1:1 trad/simp');
+    const psa = loadBook(tr, 'PSA');
+    assert.strictEqual(psa.length, 150, tr + ' Psalms chapters');
+    assert.ok(psa[22][0].includes(tr === 'CUVT' ? '耶和華是我的牧者' : '耶和华是我的牧者'), tr + ' Ps 23:1');
+    assert.strictEqual(psa[22].length, 6, tr + ' Ps 23 verses');
+    const jhn = loadBook(tr, 'JHN');
+    assert.ok(jhn[2][15].includes(tr === 'CUVT' ? '神愛世人' : '神爱世人'), tr + ' John 3:16');
+    const rev = loadBook(tr, 'REV');
+    assert.strictEqual(rev.length, 22, tr + ' Revelation chapters');
+    assert.ok(rev[21][20].includes(tr === 'CUVT' ? '阿們' : '阿们'), tr + ' Rev 22:21');
+    let total = 0, empty = 0;
+    for (const code of BIBLE_INDEX.books.map(b => b.code)) {
+      for (const ch of loadBook(tr, code)) for (const v of ch) { total++; if (!v.trim()) empty++; }
+    }
+    assert.strictEqual(total, 31103, tr + ' total verses');
+    assert.strictEqual(empty, 0, tr + ' no empty verses');
   }
 });
 check('no external URLs / ads / tracking in app code', () => {

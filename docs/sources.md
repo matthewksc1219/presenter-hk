@@ -36,3 +36,34 @@ complete text (not excerpts). A few verse numbers have no text in ASV
 ## Demo content
 "Amazing Grace" (John Newton, 1779, public domain) and Psalm 23 in the
 WEB public-domain text. No user/private lyrics are included.
+
+## Chinese Bible texts (full text, 66 books each)
+和合本 (Chinese Union Version, first published 1919) in traditional and
+simplified characters, public domain. Source: CrossWire SWORD modules
+ChiUn （和合本（繁體字）) and ChiUns （和合本（简体字）), module version 3.1
+(2023-10-28), downloaded 2026-12-20. The module configuration states
+`DistributionLicense=Public Domain` and `Copyright=Public Domain`
+(text source: FHL, http://bible.fhl.net). Converted to per-book JS data
+files under `bible/CUVT/` and `bible/CUVS/` (Strong's/morphology markup,
+footnotes and headings removed; spaces inserted between Chinese words by
+the markup normalised; wording unchanged). This is the 1919 Union Version
+text （神 edition) as distributed in those modules — not the Revised
+Chinese Union Version （和合本修訂版）, Chinese New Version （新譯本） or
+Modern Chinese Version （現代中文譯本）.
+
+| Translation | CrossWire module | Source file | Verses with text | SHA-256 of source zip |
+|---|---|---|---|---|
+| 和合本（繁體） | ChiUn 3.1 | ChiUn.zip | 31,103 | f03e7e5f031521c18fe6dad268d8f5ce0570b4584959c72e3a5f100bfcd38676 |
+| 和合本（简体） | ChiUns 3.1 | ChiUns.zip | 31,103 | 37fcef08bd3b5f42f5d7b8e0a9326075f9f41e6aa39906711b092f105ae4857e |
+
+Source URLs:
+https://ftp.crosswire.org/ftpmirror/pub/sword/packages/rawzip/ChiUn.zip
+https://ftp.crosswire.org/ftpmirror/pub/sword/packages/rawzip/ChiUns.zip
+Module configuration (licence statement):
+https://ftp.crosswire.org/ftpmirror/pub/sword/raw/mods.d/chiun.conf
+
+Note: eBible.org's cmn-cu89t / cmn-cu89s （新標點和合本， the 1988
+new-punctuation edition) was deliberately not used, because that edition's
+rights basis is less clear; the CrossWire modules above state the 1919
+text and public-domain distribution explicitly. Verse totals (31,103 =
+OT 23,145 + NT 7,958, 1,189 chapters) match the complete Union Version.

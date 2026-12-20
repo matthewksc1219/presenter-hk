@@ -11,8 +11,8 @@ iPad 投影 App 啟發並原創重寫，唔隸屬、亦未獲原開發商認可�
 - **播放清單**：排序檔案、黑屏／播放清單切換、投影片 filmstrip、全屏投影
 - **全部檔案**：新增文字檔、匯入 .txt 歌詞／相片／PowerPoint（.pptx）、
   空白／黑屏、搜尋、A–Z 索引、編輯刪除
-- **聖經**：書卷／起始節／結束節／譯本，ASV、KJV、WEB 三譯本全文
-  （66 卷，公版文本，來源見 `docs/sources.md`）
+- **聖經**：書卷／起始節／結束節／譯本，和合本（繁體／简体，1919）
+  同 ASV、KJV、WEB 共五譯本全文（66 卷，公版文本，來源見 `docs/sources.md`）
 - **設定**：字體、大小、顏色、對齊、每頁行數、顯示標題、每頁節數、
   背景（純色／漸變／相片）、文字陰影，即時預覽
 - **更多**：AirPlay／HDMI 說明、匯出投影片圖片、備份匯出／匯入、語言
@@ -35,8 +35,8 @@ iPad 投影 App 启发并原创重写，不隶属、亦未获原开发商认可�
 - **播放清单**：排序文件、黑屏／播放清单切换、投影片 filmstrip、全屏投影
 - **全部文件**：新增文本文件、导入 .txt 歌词／照片／PowerPoint（.pptx）、
   空白／黑屏、搜索、A–Z 索引、编辑删除
-- **圣经**：书卷／起始节／结束节／译本，ASV、KJV、WEB 三译本全文
-  （66 卷，公版文本，来源见 `docs/sources.md`）
+- **圣经**：书卷／起始节／结束节／译本，和合本（繁体／简体，1919）
+  与 ASV、KJV、WEB 共五译本全文（66 卷，公版文本，来源见 `docs/sources.md`）
 - **设置**：字体、大小、颜色、对齐、每页行数、显示标题、每页节数、
   背景（纯色／渐变／照片）、文字阴影，实时预览
 - 界面繁體中文／简体中文／English 即时切换并记住选择；数据只存设备
@@ -58,8 +58,8 @@ and uses none of the original code, logo or image assets.
   full-screen presentation
 - **All Files** — new text files, import .txt lyrics / photos /
   PowerPoint (.pptx), blank/black slides, search, A–Z index, edit/delete
-- **Bible** — Book / Start Verse / End Verse / Translation, full
-  ASV, KJV and WEB text (66 books, public domain; see `docs/sources.md`)
+- **Bible** — Book / Start Verse / End Verse / Translation, full Chinese Union Version (1919, traditional/simplified), ASV, KJV
+  and WEB text (66 books, public domain; see `docs/sources.md`)
 - **Settings** — font, size, colour, alignment, lines per slide,
   show title, verses per slide, background (color / fade / photos),
   text shadow, live preview
