@@ -15,13 +15,14 @@ iPad 投影 App 啟發並原創重寫，唔隸屬、亦未獲原開發商認可�
   同 ASV、KJV、WEB 共五譯本全文（66 卷，公版文本，來源見 `docs/sources.md`）
 - **設定**：字體、大小、顏色、對齊、每頁行數、顯示標題、每頁節數、
   背景（純色／漸變／相片）、文字陰影，即時預覽
-- **更多**：AirPlay／HDMI 說明、匯出投影片圖片、備份匯出／匯入、語言
+- **更多**：使用簡介（逐步教學）、AirPlay／HDMI 說明、匯出投影片圖片、備份匯出／匯入、語言
+- **分開畫面（v1.2.0）**：延伸屏幕雙視窗（Stage Manager iPad：電視出投影片、iPad 做控制，睇目前＋下一頁）同手機遙控（掃 QR 配對，手機轉頁／黑屏／跳頁）。遙控需要互聯網：配對信令經免費 PeerJS 雲端 broker，內容經加密點對點 WebRTC 傳送；核心投影離線照用
 - 介面繁體中文／简体中文／English 即時切換並記住選擇；資料只存裝置
-  （IndexedDB），離線可用，冇廣告、冇追蹤、冇外部請求
+  （IndexedDB），核心功能離線可用，冇廣告、冇追蹤；只有手機遙控配對需要互聯網
 - iTunes 同步同「匯出到相簿」以現代等價方式處理：經「檔案」App／
   AirDrop／iCloud Drive 傳備份檔；匯出每頁 PNG 後存入相簿
 
-未驗事項：真 iPad AirPlay／HDMI／投影機、相簿匯入、加入主畫面離線、
+未驗事項：真 iPad AirPlay／HDMI／投影機、Stage Manager 延伸屏幕、真 iPhone＋iPad 遙控配對（教會 Wi-Fi）、相簿匯入、加入主畫面離線、
 大 .pptx 檔版面。Web App 唔可以更改投影機解像度。
 
 ## 简体中文
@@ -37,10 +38,11 @@ iPad 投影 App 启发并原创重写，不隶属、亦未获原开发商认可�
   空白／黑屏、搜索、A–Z 索引、编辑删除
 - **圣经**：书卷／起始节／结束节／译本，和合本（繁体／简体，1919）
   与 ASV、KJV、WEB 共五译本全文（66 卷，公版文本，来源见 `docs/sources.md`）
+- **分开画面（v1.2.0）**：延伸屏幕双窗口（Stage Manager iPad：电视出幻灯片、iPad 做控制，看当前＋下一页）与手机遥控（扫 QR 配对，手机翻页／黑屏／跳页）。遥控需要互联网：配对信令经免费 PeerJS 云端 broker，内容经加密点对点 WebRTC 传送；核心投影离线照用
 - **设置**：字体、大小、颜色、对齐、每页行数、显示标题、每页节数、
   背景（纯色／渐变／照片）、文字阴影，实时预览
 - 界面繁體中文／简体中文／English 即时切换并记住选择；数据只存设备
-  （IndexedDB），可离线使用，无广告、无追踪、无外部请求
+  （IndexedDB），核心功能可离线使用，无广告、无追踪；只有手机遥控配对需要互联网
 
 未验证事项：真 iPad AirPlay／HDMI／投影机、相簿导入、加入主画面离线、
 大 .pptx 文件版面。Web App 不能更改投影机分辨率。
@@ -60,6 +62,7 @@ and uses none of the original code, logo or image assets.
   PowerPoint (.pptx), blank/black slides, search, A–Z index, edit/delete
 - **Bible** — Book / Start Verse / End Verse / Translation, full Chinese Union Version (1919, traditional/simplified), ASV, KJV
   and WEB text (66 books, public domain; see `docs/sources.md`)
+- **Separate screens (v1.2.0)** — extended-display dual window (Stage Manager iPad: slides on TV, controller on iPad with current + next preview) and phone remote (scan QR to pair; turn pages / black out / jump from your phone). Remote needs internet: pairing signalling via the free PeerJS cloud broker, content over encrypted peer-to-peer WebRTC; core presentation works offline
 - **Settings** — font, size, colour, alignment, lines per slide,
   show title, verses per slide, background (color / fade / photos),
   text shadow, live preview

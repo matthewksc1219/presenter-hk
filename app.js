@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 var Core = window.PresenterCore;
-var VERSION = '1.1.2';
+var VERSION = '1.2.0';
 
 var STR = {
 en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',more:'More',
@@ -30,6 +30,8 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  version:'Version',loading:'Loading…',verseMissing:'(verse not in this translation)',
  moreNote:'Simplified replica of the classic iPad presentation workflow: song lyrics (.txt), Bible verses (和合本繁體／简体、ASV / KJV / WEB), blank/black slides, colour/fade/photo backgrounds, photos and PowerPoint, presented full-screen over AirPlay or HDMI.\n\nBible texts are public domain (English courtesy of eBible.org; Chinese Union Version via CrossWire). No ads, no tracking; everything is stored only on this device. Use Export Backup and the Files app / AirDrop / iCloud Drive to move files — the modern equivalent of iTunes file sync.',
  helpBody:'1. AirPlay: swipe down from the top-right for Control Centre, tap Screen Mirroring, choose your Apple TV, then return here. (Choosing the Apple TV is done in iOS — a web app cannot pick it for you.)\n2. HDMI: connect an HDMI adapter/cable to the TV or projector; the iPad mirrors automatically.\n3. In Playlist, tap a slide in the filmstrip, then tap the screen icon (top left) to present full-screen. Tap right/left, swipe, or use arrow keys. The Black button blacks out the output. While presenting, the screen is kept awake where the browser supports it. Page turns show only a tiny page number briefly; long-press anywhere, or double-tap the centre, to show the full controls (previous / black / next / exit) for 1.5 seconds — tap Exit there to leave presentation mode (or press Esc on a keyboard).\n\nLimits of a web app: mirroring shows the same picture on iPad and TV, so only in full-screen presentation does the TV show just the slide — the iPad cannot show separate controls while the TV shows only slides, unlike a native app. A web app also cannot change the projector resolution; if the picture does not fill the screen, adjust the TV/projector aspect setting, or change Output Ratio in Settings.',
+ splitScreen:'Extended Display',phoneRemote:'Phone Remote',control:'Control',current:'Now Showing',nextUp:'Up Next',prevSlide:'Previous',nextSlide:'Next',openPresentWindow:'Open Presentation Window',backToPlaylist:'Back to Playlist',jumpTo:'Jump to',slideN:'Slide',remoteWaiting:'Waiting for phone to connect…',remoteConnected:'Phone remote connected',remoteDisconnected:'Remote disconnected',disconnectRemote:'Disconnect Remote',pairingCode:'Pairing Code',scanQr:'Scan with your phone camera to control this presentation. No account needed.',enterCode:'Enter pairing code',connect:'Connect',connecting:'Connecting…',connFailed:'Could not connect. Check the code and that both devices are online, then try again.',acceptRemote:'A phone wants to control this presentation. Allow it?',allow:'Allow',deny:'Deny',remoteExpired:'Pairing code expired. Generate a new one.',newCode:'New Code',remoteNote:'Remote needs internet on both devices. Pairing uses the free PeerJS cloud broker for signalling only; slide content travels over an encrypted peer-to-peer WebRTC connection (relayed encrypted via TURN only if a direct path is blocked). The remote can only turn pages / black out / jump — it cannot edit or export files. Code expires in 10 minutes if unused; disconnecting kills it immediately.',splitHelp:'Extended display (separate screens):\n1. Connect the TV/projector by HDMI, or AirPlay with extended display (Stage Manager iPads: M1 or later iPad Pro/Air).\n2. Tap Open Presentation Window below — a clean slide-only window opens.\n3. Drag that window onto the TV/projector display and make it full-screen there. This window stays on the iPad as the controller: current slide, next slide, page turns, blackout and jump-to-song.\n\nOlder iPads without Stage Manager cannot extend the display; use Phone Remote, or mirror + full-screen presentation instead.',remoteHelp:'Phone remote:\n1. Keep this iPad presenting full-screen (AirPlay mirroring or HDMI).\n2. Tap Phone Remote, then scan the QR code with your phone camera (or open this app on the phone and enter the pairing code).\n3. Allow the connection on this iPad. The phone can turn pages, black out, exit presentation and jump to any song/slide, and shows current + next slide.\n\nBoth devices need internet for pairing (signalling via PeerJS cloud; content is encrypted peer-to-peer). If the church Wi-Fi blocks device-to-device traffic, use mobile data on the phone, or fall back to tapping the iPad. No internet at all = use the iPad controls directly.',presentWindow:'Presentation Window',waitingSync:'Waiting for controller…',remoteTitle:'Phone Remote',hostGone:'Presentation ended or disconnected.',retry:'Retry',
+ guide:'User Guide',guideSplit:'Separate Screens — Extended Display',guideRemote:'Separate Screens — Phone Remote',guideAirplay:'AirPlay / HDMI (Mirroring)',
  exportImagesHint:'Saves each playlist slide as a PNG (zip). On iPad, unzip in Files, then save to Photos.'},
 'zh-Hant':{playlist:'播放清單',allFiles:'全部檔案',bible:'聖經',settings:'設定',more:'更多',
  edit:'編輯',done:'完成',search:'搜尋',black:'黑屏',cancel:'取消',save:'儲存',delete:'刪除',
@@ -54,6 +56,8 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  version:'版本',loading:'載入中…',verseMissing:'（此譯本冇呢節）',
  moreNote:'經典 iPad 投影流程嘅簡化複刻：歌詞（.txt）、聖經經文（和合本繁體／简体、ASV／KJV／WEB）、空白／黑屏頁、純色／漸變／相片背景、相片同 PowerPoint，全屏經 AirPlay 或 HDMI 投影。\n\n聖經文本為公版（英文由 eBible.org 提供；中文和合本經 CrossWire 提供）。冇廣告、冇追蹤；全部資料只存喺呢部裝置。用匯出備份加「檔案」App／AirDrop／iCloud Drive 搬檔案，即現代版 iTunes 檔案同步。',
  helpBody:'1. AirPlay：由右上角向下滑開控制中心，撳「螢幕鏡像輸出」，揀你嘅 Apple TV，再返嚟呢度。（揀 Apple TV 要喺 iOS 做，WebApp 唔可以代你揀。）\n2. HDMI：用 HDMI 轉接器／線接電視或投影機，iPad 會自動鏡像。\n3. 喺播放清單撳下方投影片，再撳左上螢幕圖示全屏播放。撳右／左、滑動或方向鍵轉頁；黑屏掣可即時黑屏。播放期間會盡量保持螢幕長亮，唔會中途熄屏（視乎瀏覽器支援）。轉頁只會極短暫顯示細小頁數，唔會彈完整控制列；長按畫面任何位置，或者雙撳畫面中央，先會顯示完整控制（上一頁／黑屏／下一頁／退出）1.5 秒——撳「退出」離開播放模式（有鍵盤亦可撳 Esc）。\n\nWebApp 界線：鏡像模式 iPad 同電視顯示同一畫面，所以要全屏播放，電視先至只見投影片；唔可以好似原生 App 咁 iPad 顯示控制、電視只出投影片。WebApp 亦唔可以改投影機解像度；如畫面唔填滿，請調校電視／投影機比例，或喺設定改輸出比例。',
+ splitScreen:'延伸屏幕',phoneRemote:'手機遙控',control:'控制',current:'目前投影片',nextUp:'下一頁',prevSlide:'上一頁',nextSlide:'下一頁',openPresentWindow:'開啟投影片視窗',backToPlaylist:'返回播放清單',jumpTo:'跳去',slideN:'第',remoteWaiting:'等候手機連接…',remoteConnected:'手機遙控已連接',remoteDisconnected:'遙控已斷開',disconnectRemote:'斷開遙控',pairingCode:'配對碼',scanQr:'用手機相機掃描即可遙控呢次投影，唔使註冊帳戶。',enterCode:'輸入配對碼',connect:'連接',connecting:'連接中…',connFailed:'連接唔到。請檢查配對碼，並確認兩部裝置都上到網，再試一次。',acceptRemote:'有一部手機想遙控呢次投影，允許嗎？',allow:'允許',deny:'拒絕',remoteExpired:'配對碼已過期，請產生新碼。',newCode:'新配對碼',remoteNote:'遙控需要兩部裝置都上到互聯網。配對只經免費 PeerJS 雲端 broker 做信令；投影片內容經加密點對點 WebRTC 通道傳送（直連唔通時先經 TURN 中繼，仍然加密）。遙控只可以轉頁／黑屏／跳頁，唔可以改檔案或匯出。配對碼未用 10 分鐘後過期；斷開即時失效。',splitHelp:'延伸屏幕（分開畫面）：\n1. 用 HDMI 接電視／投影機，或者用支援延伸屏幕嘅 AirPlay（Stage Manager iPad：M1 或之後嘅 iPad Pro／Air）。\n2. 撳下面「開啟投影片視窗」，會開一個只有投影片嘅乾淨視窗。\n3. 將該視窗拖去電視／投影機屏幕並全屏；呢個視窗留喺 iPad 做控制：目前投影片、下一頁、轉頁、黑屏、跳去指定歌曲。\n\n冇 Stage Manager 嘅舊 iPad 唔可以延伸屏幕，請改用手機遙控，或者鏡像加全屏播放。',remoteHelp:'手機遙控：\n1. iPad 照常全屏播放（AirPlay 鏡像或 HDMI）。\n2. 撳「手機遙控」，用手機相機掃 QR code（或者喺手機開呢個程式輸入配對碼）。\n3. 喺 iPad 允許連接。手機可以轉頁、黑屏、退出播放、跳去任何歌曲／頁，並睇到目前同下一頁。\n\n兩部裝置配對時需要互聯網（信令經 PeerJS 雲端；內容加密點對點傳送）。如教會 Wi-Fi 封鎖裝置之間通訊，手機改用流動數據，或者直接撳 iPad 控制。完全冇互聯網就用 iPad 本身控制。',presentWindow:'投影片視窗',waitingSync:'等候控制視窗…',remoteTitle:'手機遙控',hostGone:'投影已結束或已斷開。',retry:'重試',
+ guide:'使用簡介',guideSplit:'分開畫面 — 延伸屏幕',guideRemote:'分開畫面 — 手機遙控',guideAirplay:'AirPlay／HDMI（鏡像）',
  exportImagesHint:'將播放清單每頁存成 PNG（zip）。喺 iPad 用「檔案」解壓，再存入相簿。'},
 'zh-Hans':{playlist:'播放列表',allFiles:'全部文件',bible:'圣经',settings:'设置',more:'更多',
  edit:'编辑',done:'完成',search:'搜索',black:'黑屏',cancel:'取消',save:'保存',delete:'删除',
@@ -78,6 +82,8 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  version:'版本',loading:'载入中…',verseMissing:'（此译本无此节）',
  moreNote:'经典 iPad 投影流程的简化复刻：歌词（.txt）、圣经经文（和合本繁体／简体、ASV／KJV／WEB）、空白／黑屏页、纯色／渐变／照片背景、照片和 PowerPoint，全屏经 AirPlay 或 HDMI 投影。\n\n圣经文本为公版（英文由 eBible.org 提供；中文和合本经 CrossWire 提供）。无广告、无追踪；全部资料只存于此设备。用导出备份加「文件」App／AirDrop／iCloud Drive 搬移文件，即现代版 iTunes 文件同步。',
  helpBody:'1. AirPlay：从右上角向下滑开控制中心，点「屏幕镜像」，选择你的 Apple TV，再回到这里。（选择 Apple TV 要在 iOS 做，WebApp 不能代你选。）\n2. HDMI：用 HDMI 适配器／线连接电视或投影机，iPad 会自动镜像。\n3. 在播放列表点下方幻灯片，再点左上屏幕图标全屏播放。点右／左、滑动或方向键翻页；黑屏按钮可即时黑屏。播放期间会尽量保持屏幕常亮，不会中途熄屏（视乎浏览器支持）。翻页只会极短暂显示细小页数，不会弹完整控制栏；长按画面任何位置，或者双击画面中央，才会显示完整控制（上一页／黑屏／下一页／退出）1.5 秒——点「退出」离开播放模式（有键盘也可按 Esc）。\n\nWebApp 界线：镜像模式 iPad 与电视显示同一画面，所以要全屏播放，电视才只见幻灯片；不能像原生 App 那样 iPad 显示控制、电视只出幻灯片。WebApp 也不能更改投影机分辨率；如画面未填满，请调整电视／投影机比例，或在设置更改输出比例。',
+ splitScreen:'延伸屏幕',phoneRemote:'手机遥控',control:'控制',current:'当前幻灯片',nextUp:'下一页',prevSlide:'上一页',nextSlide:'下一页',openPresentWindow:'打开幻灯片窗口',backToPlaylist:'返回播放列表',jumpTo:'跳到',slideN:'第',remoteWaiting:'等待手机连接…',remoteConnected:'手机遥控已连接',remoteDisconnected:'遥控已断开',disconnectRemote:'断开遥控',pairingCode:'配对码',scanQr:'用手机相机扫描即可遥控这次投影，无需注册账户。',enterCode:'输入配对码',connect:'连接',connecting:'连接中…',connFailed:'无法连接。请检查配对码，并确认两部设备都能上网，再试一次。',acceptRemote:'有一部手机想遥控这次投影，允许吗？',allow:'允许',deny:'拒绝',remoteExpired:'配对码已过期，请生成新码。',newCode:'新配对码',remoteNote:'遥控需要两部设备都能上互联网。配对只经免费 PeerJS 云端 broker 做信令；幻灯片内容经加密点对点 WebRTC 通道传送（直连不通时才经 TURN 中继，仍然加密）。遥控只可以翻页／黑屏／跳页，不可以改文件或导出。配对码未用 10 分钟后过期；断开即时失效。',splitHelp:'延伸屏幕（分开画面）：\n1. 用 HDMI 接电视／投影机，或者用支持延伸屏幕的 AirPlay（Stage Manager iPad：M1 或之后的 iPad Pro／Air）。\n2. 点下面「打开幻灯片窗口」，会开一个只有幻灯片的干净窗口。\n3. 将该窗口拖到电视／投影机屏幕并全屏；这个窗口留在 iPad 做控制：当前幻灯片、下一页、翻页、黑屏、跳到指定歌曲。\n\n没有 Stage Manager 的旧 iPad 不能延伸屏幕，请改用手机遥控，或者镜像加全屏播放。',remoteHelp:'手机遥控：\n1. iPad 照常全屏播放（AirPlay 镜像或 HDMI）。\n2. 点「手机遥控」，用手机相机扫 QR code（或者在手机打开这个程式输入配对码）。\n3. 在 iPad 允许连接。手机可以翻页、黑屏、退出播放、跳到任何歌曲／页，并看到当前和下一页。\n\n两部设备配对时需要互联网（信令经 PeerJS 云端；内容加密点对点传送）。如教会 Wi-Fi 封锁设备之间通讯，手机改用移动数据，或者直接点 iPad 控制。完全没有互联网就用 iPad 本身控制。',presentWindow:'幻灯片窗口',waitingSync:'等待控制窗口…',remoteTitle:'手机遥控',hostGone:'投影已结束或已断开。',retry:'重试',
+ guide:'使用简介',guideSplit:'分开画面 — 延伸屏幕',guideRemote:'分开画面 — 手机遥控',guideAirplay:'AirPlay／HDMI（镜像）',
  exportImagesHint:'将播放列表每页存为 PNG（zip）。在 iPad 上用「文件」解压，再存入相簿。'}
 };
 var lang = new URLSearchParams(location.search).get('lang') ||
@@ -319,7 +325,7 @@ function tabbar() {
               ['more', t('more'), ICONS.more]];
   return h('div', { 'class': 'tabbar' }, tabs.map(function (tab) {
     return h('button', { 'class': view.tab === tab[0] ? 'on' : '',
-      onclick: function () { view.tab = tab[0]; view.fileId = null; view.editMode = false; render(); } },
+      onclick: function () { view.tab = tab[0]; view.fileId = null; view.editMode = false; view.control = false; render(); } },
       [h('span', { html: tab[2] }), tab[1]]);
   }));
 }
@@ -328,7 +334,8 @@ function render() {
   app.innerHTML = '';
   app.className = view.fileId ? 'files' : view.tab;
   document.documentElement.lang = lang;
-  if (view.fileId && fileById(view.fileId)) renderFileView(app, fileById(view.fileId));
+  if (view.control) renderControl(app);
+  else if (view.fileId && fileById(view.fileId)) renderFileView(app, fileById(view.fileId));
   else if (view.tab === 'playlist') renderPlaylist(app);
   else if (view.tab === 'files') renderFiles(app);
   else if (view.tab === 'bible') renderBible(app);
@@ -336,6 +343,7 @@ function render() {
   else renderMore(app);
   app.appendChild(tabbar());
   fitAllFaces(app);
+  syncOut();
 }
 
 /* ---------------- Playlist ---------------- */
@@ -358,6 +366,11 @@ function renderPlaylist(app) {
     h('div', { style: 'flex:1;display:flex;justify-content:center' }, [center]),
     h('button', { onclick: function () { view.editMode = !view.editMode; render(); } },
       [view.editMode ? t('done') : t('edit')])));
+  app.appendChild(h('div', { 'class': 'split-toolbar' }, [
+    h('button', { text: t('splitScreen'), onclick: function () {
+      view.control = true; render(); } }),
+    h('button', { text: t('phoneRemote'), onclick: openRemoteSheet })
+  ]));
   var wrap = h('div', { 'class': 'playlist-wrap' });
   var list = h('div', { 'class': 'playlist-list' });
   if (!state.playlist.length) {
@@ -873,19 +886,38 @@ function renderSettings(app) {
   app.appendChild(h('div', { 'class': 'form-col' }, rows));
 }
 
+function openGuide() {
+  function section(title, body) {
+    return h('div', { 'class': 'guide-section' }, [
+      h('h3', { text: title }),
+      h('div', { 'class': 'guide-body', text: body })
+    ]);
+  }
+  openSheet(h('div', { 'class': 'guide-sheet' }, [
+    h('h2', { text: t('guide') }),
+    section(t('guideSplit'), t('splitHelp')),
+    section(t('guideRemote'), t('remoteHelp') + '\n\n' + t('remoteNote')),
+    section(t('guideAirplay'), t('helpBody')),
+    h('button', { 'class': 'wide-btn', text: t('done'), onclick: closeSheet })
+  ]));
+}
 /* ---------------- More tab (neutral about page) ---------------- */
 function renderMore(app) {
   app.appendChild(navbar(t('more'), null, null, null));
   var col = h('div', { 'class': 'more-col' }, [
     h('div', { 'class': 'appname', text: 'Presenter' }),
     h('div', { 'class': 'ver', text: t('version') + ' ' + VERSION }),
+    h('button', { 'class': 'wide-btn', onclick: openGuide }, [t('guide')]),
     h('button', { 'class': 'wide-btn', onclick: function () {
       actionSheet(t('help'), []);
       openSheet(h('div', { style: 'padding:22px;white-space:pre-wrap;line-height:1.65' },
-        [h('h3', { text: t('help') }), t('helpBody'),
+        [h('h3', { text: t('help') }), t('helpBody') + '\n\n' + t('splitHelp') + '\n\n' + t('remoteHelp'),
          h('div', { style: 'text-align:center;margin-top:18px' }, [
            h('button', { onclick: closeSheet }, [t('done')])])]));
     } }, [t('help')]),
+    h('button', { 'class': 'wide-btn', onclick: function () {
+      view.control = true; view.tab = 'playlist'; render(); } }, [t('splitScreen')]),
+    h('button', { 'class': 'wide-btn', onclick: openRemoteSheet }, [t('phoneRemote')]),
     h('button', { 'class': 'wide-btn', onclick: exportImages }, [t('exportImages')]),
     h('button', { 'class': 'wide-btn', onclick: function () {
       download(new Blob([JSON.stringify({ app: 'presenter-replica', version: VERSION,
@@ -984,7 +1016,7 @@ function startPresent(startIdx) {
   }
   function go(n) {
     idx = Math.max(0, Math.min(slides.length - 1, n));
-    view.selSlide = idx; draw(); flashMiniCounter();
+    view.selSlide = idx; draw(); flashMiniCounter(); syncOut();
   }
   function exit() {
     presenting = false;
@@ -995,7 +1027,10 @@ function startPresent(startIdx) {
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
     root.innerHTML = '';
     view.blackout = blackout;
+    view.selSlide = idx;
+    presentCtl = null;
     render();
+    syncOut();
   }
   function onKey(e) {
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') go(idx + 1);
@@ -1037,7 +1072,14 @@ function startPresent(startIdx) {
       else lastCentreTap = now;
     }
   });
-  draw(); flashMiniCounter();
+  presentCtl = {
+    getIdx: function () { return idx; },
+    getBlack: function () { return blackout; },
+    go: function (n) { go(n); syncOut(); },
+    toggleBlack: function () { blackout = !blackout; draw(); syncOut(); },
+    exit: function () { exit(); }
+  };
+  draw(); flashMiniCounter(); syncOut();
 }
 
 /* ---------------- PowerPoint (.pptx) import, on-device ---------------- */
@@ -1237,6 +1279,523 @@ function exportImages() {
 
 window.__presenterTest = { unzipEntries: unzipEntries };
 
+
+/* ---------------- split-screen + phone remote (v1.2.0) ----------------
+   (A) Extended display: ?present=1&split=1 window shows slides only;
+       this window becomes the controller. Sync via BroadcastChannel,
+       localStorage 'storage' event as fallback.
+   (B) Phone remote: WebRTC data channel via PeerJS. The free PeerJS
+       cloud broker is used for signalling only; slide content travels
+       over the encrypted peer-to-peer channel (TURN relay, still
+       encrypted, only if a direct path is blocked). Pairing code is
+       12 chars (~59 bits), expires in 10 min unused, one remote only,
+       host must accept, disconnect kills the code. Remote commands are
+       whitelisted in Core.isRemoteCommand — playback only. */
+var WIN_ID = Core.uid();
+var MODE = 'main'; /* main | present | remote */
+var presentCtl = null; /* set while full-screen presenting on this device */
+var liveChan = null;
+try { liveChan = new BroadcastChannel('presenter-live-v1'); } catch (e) {}
+var syncTimer = null;
+function liveSnapshot() {
+  var idx = presentCtl ? presentCtl.getIdx() : view.selSlide;
+  var black = presentCtl ? presentCtl.getBlack() : view.blackout;
+  return { type: 'sync', src: WIN_ID, idx: idx, blackout: !!black,
+           presenting: !!presentCtl, state: state, lang: lang, ts: Date.now() };
+}
+function syncOut() {
+  if (MODE !== 'main') return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(function () {
+    var msg = liveSnapshot();
+    if (liveChan) { try { liveChan.postMessage(msg); } catch (e) {} }
+    try { localStorage.setItem('presenter-live', JSON.stringify(msg)); }
+    catch (e) { /* images too big for localStorage: BroadcastChannel already sent */
+      try {
+        var light = { type: 'sync', src: WIN_ID, idx: msg.idx, blackout: msg.blackout,
+                      presenting: msg.presenting, lang: lang, ts: msg.ts };
+        localStorage.setItem('presenter-live', JSON.stringify(light));
+      } catch (e2) {}
+    }
+    sendRemoteState();
+  }, 60);
+}
+function applyCommand(msg) {
+  if (!Core.isRemoteCommand(msg)) return;
+  var slides = playlistSlides();
+  if (!slides.length && msg.cmd !== 'exit') return;
+  if (msg.cmd === 'exit') { if (presentCtl) presentCtl.exit(); return; }
+  if (msg.cmd === 'black') {
+    if (presentCtl) presentCtl.toggleBlack();
+    else { view.blackout = !view.blackout; render(); }
+    return;
+  }
+  var cur = presentCtl ? presentCtl.getIdx() : view.selSlide;
+  var n = msg.cmd === 'next' ? cur + 1 : msg.cmd === 'prev' ? cur - 1 : msg.idx;
+  n = Core.clampSlideIndex(n, slides.length);
+  if (presentCtl) presentCtl.go(n);
+  else { view.selSlide = n; view.blackout = false; render(); }
+  syncOut();
+}
+function onLiveMessage(msg) {
+  if (!msg || msg.src === WIN_ID) return;
+  if (MODE === 'present' && msg.type === 'sync') {
+    if (msg.state && msg.state.files) {
+      state = msg.state;
+      state.settings = Object.assign(Core.defaultSettings(), msg.state.settings);
+    }
+    presentWin.idx = msg.idx || 0;
+    presentWin.blackout = !!msg.blackout;
+    drawPresentWindow();
+  } else if (MODE === 'main' && msg.type === 'cmd') {
+    applyCommand(msg);
+  }
+}
+if (liveChan) liveChan.onmessage = function (e) { onLiveMessage(e.data); };
+window.addEventListener('storage', function (e) {
+  if (e.key === 'presenter-live' && e.newValue) {
+    try { onLiveMessage(JSON.parse(e.newValue)); } catch (err) {}
+  }
+});
+
+/* ---- (A) presentation window: slides only, no HUD ---- */
+var presentWin = { idx: 0, blackout: false, stage: null };
+function drawPresentWindow() {
+  if (!presentWin.stage) return;
+  var slides = playlistSlides();
+  var stage = presentWin.stage;
+  var s = state.settings, W = window.innerWidth, H = window.innerHeight;
+  var w = W, hgt = H;
+  if (s.ratio !== 'screen') {
+    var r = s.ratio === '4:3' ? 4 / 3 : 16 / 9;
+    if (W / H > r) { hgt = H; w = H * r; } else { w = W; hgt = W / r; }
+  }
+  stage.style.width = w + 'px'; stage.style.height = hgt + 'px';
+  stage.style.left = ((W - w) / 2) + 'px'; stage.style.top = ((H - hgt) / 2) + 'px';
+  stage.style.padding = s.safeMargin ? '2.5% 3.5%' : '0';
+  stage.style.boxSizing = 'border-box';
+  stage.innerHTML = '';
+  var idx = Core.clampSlideIndex(presentWin.idx, slides.length);
+  var slide = presentWin.blackout || !slides.length ? { kind: 'black' } : slides[idx];
+  var face = slideFace(slide, s);
+  face.style.position = 'relative'; face.style.width = '100%'; face.style.height = '100%';
+  stage.appendChild(face);
+  requestAnimationFrame(function () { fitSlideText(face, s); });
+}
+function initPresentWindow() {
+  MODE = 'present';
+  document.title = t('presentWindow');
+  var app = document.getElementById('app');
+  app.innerHTML = '';
+  app.className = 'present-window';
+  app.style.paddingBottom = '0';
+  var root = h('div', { 'class': 'present present-clean' });
+  presentWin.stage = h('div', { 'class': 'stage' });
+  root.appendChild(presentWin.stage);
+  app.appendChild(root);
+  try {
+    var last = JSON.parse(localStorage.getItem('presenter-live'));
+    if (last && last.state && last.state.files) {
+      state = last.state;
+      state.settings = Object.assign(Core.defaultSettings(), last.state.settings);
+      presentWin.idx = last.idx || 0;
+      presentWin.blackout = !!last.blackout;
+    }
+  } catch (e) {}
+  drawPresentWindow();
+  window.addEventListener('resize', drawPresentWindow);
+  document.addEventListener('keydown', function (e) {
+    var cmd = null;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') cmd = { type: 'cmd', cmd: 'next' };
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') cmd = { type: 'cmd', cmd: 'prev' };
+    else if (e.key === 'b' || e.key === 'B') cmd = { type: 'cmd', cmd: 'black' };
+    if (cmd) {
+      cmd.src = WIN_ID;
+      if (liveChan) { try { liveChan.postMessage(cmd); } catch (err) {} }
+      try { localStorage.setItem('presenter-live-cmd', JSON.stringify(cmd)); } catch (err) {}
+    }
+  });
+  if (navigator.wakeLock) {
+    var acquire = function () { navigator.wakeLock.request('screen').catch(function () {}); };
+    acquire();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') acquire();
+    });
+  }
+  /* ask controller for a fresh snapshot */
+  var hello = { type: 'hello', src: WIN_ID };
+  if (liveChan) { try { liveChan.postMessage(hello); } catch (e) {} }
+}
+window.addEventListener('storage', function (e) {
+  if (MODE === 'main' && e.key === 'presenter-live-cmd' && e.newValue) {
+    try { onLiveMessage(JSON.parse(e.newValue)); } catch (err) {}
+  }
+});
+if (liveChan) {
+  var prevOnMsg = liveChan.onmessage;
+  liveChan.onmessage = function (e) {
+    if (MODE === 'main' && e.data && e.data.type === 'hello' && e.data.src !== WIN_ID) syncOut();
+    else if (prevOnMsg) prevOnMsg(e);
+  };
+}
+
+/* ---- (A) controller view on the iPad ---- */
+function slideTitleAt(slides, i) {
+  var f = slides[i] && fileById(slides[i].itemId);
+  return f ? f.title : '';
+}
+function previewBox(slide, label) {
+  var box = h('div', { 'class': 'ctl-preview' });
+  box.appendChild(h('div', { 'class': 'ctl-label', text: label }));
+  var stage = h('div', { 'class': 'ctl-stage' });
+  if (slide) {
+    var face = slideFace(slide, state.settings);
+    stage.appendChild(face);
+  } else {
+    stage.appendChild(h('div', { 'class': 'ctl-none', text: '—' }));
+  }
+  box.appendChild(stage);
+  return box;
+}
+function renderControl(app) {
+  var slides = playlistSlides();
+  view.selSlide = Core.clampSlideIndex(view.selSlide, slides.length);
+  var idx = view.selSlide;
+  app.appendChild(navbar(t('control'),
+    h('button', { text: '‹ ' + t('playlist'), onclick: function () {
+      view.control = false; render(); } }), null,
+    h('button', { text: view.blackout ? t('playlist') : t('black'), onclick: function () {
+      view.blackout = !view.blackout; render(); syncOut(); } })));
+  var wrap = h('div', { 'class': 'ctl-wrap' });
+  var previews = h('div', { 'class': 'ctl-previews' }, [
+    previewBox(view.blackout ? { kind: 'black' } : slides[idx],
+      t('current') + ' · ' + (slides.length ? (idx + 1) + ' / ' + slides.length : '0') +
+      (slideTitleAt(slides, idx) ? ' · ' + slideTitleAt(slides, idx) : '')),
+    previewBox(slides[idx + 1], t('nextUp') +
+      (slideTitleAt(slides, idx + 1) ? ' · ' + slideTitleAt(slides, idx + 1) : ''))
+  ]);
+  wrap.appendChild(previews);
+  wrap.appendChild(h('div', { 'class': 'ctl-buttons' }, [
+    h('button', { 'class': 'ctl-big', text: '◀ ' + t('prevSlide'), onclick: function () {
+      applyCommand({ type: 'cmd', cmd: 'prev' }); } }),
+    h('button', { 'class': 'ctl-big' + (view.blackout ? ' on' : ''), text: t('black'), onclick: function () {
+      applyCommand({ type: 'cmd', cmd: 'black' }); } }),
+    h('button', { 'class': 'ctl-big', text: t('nextSlide') + ' ▶', onclick: function () {
+      applyCommand({ type: 'cmd', cmd: 'next' }); } })
+  ]));
+  wrap.appendChild(h('div', { 'class': 'split-toolbar' }, [
+    h('button', { text: t('openPresentWindow'), onclick: openPresentWindow }),
+    h('button', { text: t('phoneRemote'), onclick: openRemoteSheet })
+  ]));
+  /* jump list: one row per playlist item + slide numbers */
+  var list = h('div', { 'class': 'ctl-list' });
+  var cursor = 0;
+  playlistFiles().forEach(function (f) {
+    var count = Core.buildSlides([f], state.settings).length;
+    var first = cursor;
+    cursor += count;
+    list.appendChild(h('div', { 'class': 'file-row' + (idx >= first && idx < first + count ? ' ctl-active' : ''),
+      onclick: function () { applyCommand({ type: 'cmd', cmd: 'goto', idx: first }); } }, [
+      h('div', { 'class': 'grow' }, [
+        h('div', { 'class': 'ftitle', text: f.title }),
+        h('div', { 'class': 'fsub', text: firstLine(f) })
+      ]),
+      h('div', { 'class': 'ctl-range', text: (first + 1) + '–' + (first + count) })
+    ]));
+    var nums = h('div', { 'class': 'ctl-nums' });
+    for (var i = 0; i < count; i++) {
+      (function (n) {
+        nums.appendChild(h('button', { 'class': n === idx ? 'on' : '', text: String(n + 1),
+          onclick: function () { applyCommand({ type: 'cmd', cmd: 'goto', idx: n }); } }));
+      })(first + i);
+    }
+    list.appendChild(nums);
+  });
+  if (!slides.length) {
+    list.appendChild(h('div', { 'class': 'empty' }, [t('emptyPlaylist')]));
+  }
+  wrap.appendChild(list);
+  wrap.appendChild(h('div', { 'class': 'note ctl-note', text: t('splitHelp') }));
+  app.appendChild(wrap);
+  fitAllFaces(app);
+}
+function openPresentWindow() {
+  var url = location.pathname + '?present=1&split=1&lang=' + encodeURIComponent(lang);
+  var win = window.open(url, 'presenter-present', 'width=1280,height=720');
+  view.control = true;
+  render();
+  setTimeout(syncOut, 600);
+  setTimeout(syncOut, 1600);
+  if (!win) toast(t('splitHelp').split('\n')[0]);
+}
+
+/* ---- (B) phone remote: host (iPad) ---- */
+var remoteHost = { peer: null, conn: null, code: null, expires: 0, timer: null, status: '' };
+function genPairingCode() {
+  var bytes = new Uint8Array(24);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return Core.pairingCodeFromBytes(bytes, 12);
+}
+function remoteStatePayload() {
+  var slides = playlistSlides();
+  var idx = presentCtl ? presentCtl.getIdx() : view.selSlide;
+  return { type: 'state', idx: idx,
+    blackout: !!(presentCtl ? presentCtl.getBlack() : view.blackout),
+    presenting: !!presentCtl, lang: lang,
+    settings: Object.assign({}, state.settings, { bgImage: null }),
+    slides: slides.map(function (s) {
+      return { kind: s.kind, lines: s.lines || [], footer: s.footer || '',
+               itemId: s.itemId, title: slideTitleAt(slides, slides.indexOf(s)) };
+    }) };
+}
+var remoteSendTimer = null;
+function sendRemoteState() {
+  if (!remoteHost.conn || !remoteHost.conn.open) return;
+  clearTimeout(remoteSendTimer);
+  remoteSendTimer = setTimeout(function () {
+    try { remoteHost.conn.send(remoteStatePayload()); } catch (e) {}
+  }, 80);
+}
+function stopRemoteHost(silent) {
+  clearTimeout(remoteHost.timer);
+  if (remoteHost.conn) { try { remoteHost.conn.close(); } catch (e) {} }
+  if (remoteHost.peer) { try { remoteHost.peer.destroy(); } catch (e) {} }
+  remoteHost = { peer: null, conn: null, code: null, expires: 0, timer: null, status: '' };
+  if (!silent) toast(t('remoteDisconnected'));
+}
+function qrCanvas(text, size) {
+  var canvas = document.createElement('canvas');
+  try {
+    var qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    var count = qr.getModuleCount();
+    var cell = Math.max(2, Math.floor(size / (count + 8)));
+    canvas.width = canvas.height = cell * (count + 8);
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#000';
+    for (var r = 0; r < count; r++) {
+      for (var c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) ctx.fillRect((c + 4) * cell, (r + 4) * cell, cell, cell);
+      }
+    }
+  } catch (e) { /* code text below still works */ }
+  return canvas;
+}
+function peerOptions() {
+  /* Default: free PeerJS cloud broker (signalling only). A church can
+     self-host PeerServer and pass ?peerhost=example.org&peerport=443
+     &peerpath=/peerjs&peersecure=1 — carried into the QR link. */
+  var q = new URLSearchParams(location.search);
+  if (!q.get('peerhost')) return { debug: 0 };
+  return { debug: 0, host: q.get('peerhost'),
+    port: parseInt(q.get('peerport') || '443', 10),
+    path: q.get('peerpath') || '/peerjs',
+    secure: q.get('peersecure') !== '0' };
+}
+function peerParamsSuffix() {
+  var q = new URLSearchParams(location.search);
+  if (!q.get('peerhost')) return '';
+  return '&peerhost=' + encodeURIComponent(q.get('peerhost')) +
+    '&peerport=' + encodeURIComponent(q.get('peerport') || '443') +
+    '&peerpath=' + encodeURIComponent(q.get('peerpath') || '/peerjs') +
+    '&peersecure=' + encodeURIComponent(q.get('peersecure') || '1');
+}
+function openRemoteSheet() {
+  if (typeof Peer === 'undefined') { toast(t('connFailed')); return; }
+  stopRemoteHost(true);
+  var code = genPairingCode();
+  remoteHost.code = code;
+  remoteHost.expires = Date.now() + 10 * 60 * 1000;
+  remoteHost.status = t('connecting');
+  var url = location.origin + location.pathname + '?remote=' + code +
+            '&lang=' + encodeURIComponent(lang) + peerParamsSuffix();
+  var statusEl = h('div', { 'class': 'remote-status', text: t('remoteWaiting') });
+  var sheet = h('div', { 'class': 'remote-sheet' }, [
+    h('h3', { text: t('phoneRemote') }),
+    qrCanvas(url, 264),
+    h('div', { 'class': 'remote-code', text: code.slice(0, 4) + ' ' + code.slice(4, 8) + ' ' + code.slice(8) }),
+    h('div', { 'class': 'remote-hint', text: t('scanQr') }),
+    statusEl,
+    h('div', { 'class': 'remote-note', text: t('remoteNote') }),
+    h('button', { 'class': 'wide-btn', text: t('disconnectRemote'), onclick: function () {
+      stopRemoteHost(); closeSheet(); } }),
+    h('button', { 'class': 'wide-btn', text: t('done'), onclick: closeSheet })
+  ]);
+  openSheet(sheet);
+  var peer = new Peer('presenter-hk-' + code.toLowerCase(), peerOptions());
+  remoteHost.peer = peer;
+  remoteHost.timer = setTimeout(function () {
+    if (!remoteHost.conn) {
+      stopRemoteHost(true);
+      statusEl.textContent = t('remoteExpired');
+    }
+  }, 10 * 60 * 1000);
+  peer.on('open', function () { statusEl.textContent = t('remoteWaiting'); });
+  peer.on('error', function () {
+    if (!remoteHost.conn) statusEl.textContent = t('connFailed');
+  });
+  peer.on('connection', function (conn) {
+    if (remoteHost.conn || Date.now() > remoteHost.expires) {
+      try { conn.close(); } catch (e) {}
+      return;
+    }
+    /* host must accept before any control is possible */
+    var acceptBox = h('div', { 'class': 'remote-sheet' }, [
+      h('h3', { text: t('phoneRemote') }),
+      h('div', { 'class': 'remote-hint', text: t('acceptRemote') }),
+      h('button', { 'class': 'wide-btn strong', text: t('allow'), onclick: function () {
+        remoteHost.conn = conn;
+        clearTimeout(remoteHost.timer);
+        conn.on('open', function () { sendRemoteState(); });
+        conn.on('data', function (msg) { applyCommand(msg); sendRemoteState(); });
+        conn.on('close', function () {
+          remoteHost.conn = null;
+          toast(t('remoteDisconnected'));
+        });
+        closeSheet();
+        toast(t('remoteConnected'));
+        sendRemoteState();
+      } }),
+      h('button', { 'class': 'wide-btn', text: t('deny'), onclick: function () {
+        try { conn.close(); } catch (e) {}
+        closeSheet();
+      } })
+    ]);
+    openSheet(acceptBox);
+  });
+}
+
+/* ---- (B) phone remote: client (phone) ---- */
+var remoteClient = { peer: null, conn: null, data: null, status: '' };
+function renderRemote() {
+  MODE = 'remote';
+  document.title = t('remoteTitle');
+  var app = document.getElementById('app');
+  app.innerHTML = '';
+  app.className = 'remote';
+  app.style.paddingBottom = '0';
+  var params = new URLSearchParams(location.search);
+  var code = Core.normalizePairingCode(params.get('remote') || '');
+  var wrap = h('div', { 'class': 'remote-wrap' });
+  wrap.appendChild(h('h2', { 'class': 'remote-title', text: t('remoteTitle') }));
+  var statusEl = h('div', { 'class': 'remote-status', text: remoteClient.status || '' });
+  wrap.appendChild(statusEl);
+  var body = h('div', { 'class': 'remote-body' });
+  wrap.appendChild(body);
+  app.appendChild(wrap);
+
+  function setStatus(s) { remoteClient.status = s; statusEl.textContent = s; }
+  function drawBody() {
+    body.innerHTML = '';
+    var d = remoteClient.data;
+    if (!d) return;
+    var slides = d.slides || [];
+    var idx = Core.clampSlideIndex(d.idx, slides.length);
+    var savedSettings = state.settings;
+    state.settings = Object.assign(Core.defaultSettings(), d.settings);
+    body.appendChild(h('div', { 'class': 'ctl-previews remote-previews' }, [
+      previewBox(d.blackout ? { kind: 'black' } : slides[idx],
+        t('current') + ' · ' + (slides.length ? (idx + 1) + ' / ' + slides.length : '0') +
+        (slides[idx] && slides[idx].title ? ' · ' + slides[idx].title : '')),
+      previewBox(slides[idx + 1], t('nextUp') +
+        (slides[idx + 1] && slides[idx + 1].title ? ' · ' + slides[idx + 1].title : ''))
+    ]));
+    state.settings = savedSettings;
+    function cmd(c, extra) {
+      if (remoteClient.conn && remoteClient.conn.open) {
+        remoteClient.conn.send(Object.assign({ type: 'cmd', cmd: c }, extra || {}));
+      }
+    }
+    body.appendChild(h('div', { 'class': 'ctl-buttons' }, [
+      h('button', { 'class': 'ctl-big', text: '◀ ' + t('prevSlide'),
+        onclick: function () { cmd('prev'); } }),
+      h('button', { 'class': 'ctl-big' + (d.blackout ? ' on' : ''), text: t('black'),
+        onclick: function () { cmd('black'); } }),
+      h('button', { 'class': 'ctl-big', text: t('nextSlide') + ' ▶',
+        onclick: function () { cmd('next'); } })
+    ]));
+    var list = h('div', { 'class': 'ctl-list' });
+    var seen = {};
+    slides.forEach(function (s, i) {
+      if (seen[s.itemId]) return;
+      seen[s.itemId] = true;
+      var count = slides.filter(function (x) { return x.itemId === s.itemId; }).length;
+      list.appendChild(h('div', { 'class': 'file-row' + (idx >= i && idx < i + count ? ' ctl-active' : ''),
+        onclick: function () { cmd('goto', { idx: i }); } }, [
+        h('div', { 'class': 'grow' }, [
+          h('div', { 'class': 'ftitle', text: s.title || '' }),
+          h('div', { 'class': 'fsub', text: (s.lines || [])[0] || '' })
+        ]),
+        h('div', { 'class': 'ctl-range', text: (i + 1) + '–' + (i + count) })
+      ]));
+      var nums = h('div', { 'class': 'ctl-nums' });
+      for (var n = i; n < i + count; n++) {
+        (function (nn) {
+          nums.appendChild(h('button', { 'class': nn === idx ? 'on' : '', text: String(nn + 1),
+            onclick: function () { cmd('goto', { idx: nn }); } }));
+        })(n);
+      }
+      list.appendChild(nums);
+    });
+    body.appendChild(list);
+    body.appendChild(h('button', { 'class': 'wide-btn remote-exit', text: t('exit') + ' · ' + t('present'),
+      onclick: function () { cmd('exit'); } }));
+    fitAllFaces(body);
+  }
+  function connect(c) {
+    if (!Core.isValidPairingCode(c)) { setStatus(t('connFailed')); return; }
+    if (typeof Peer === 'undefined') { setStatus(t('connFailed')); return; }
+    setStatus(t('connecting'));
+    if (remoteClient.peer) { try { remoteClient.peer.destroy(); } catch (e) {} }
+    var peer = new Peer(peerOptions());
+    remoteClient.peer = peer;
+    peer.on('open', function () {
+      var conn = peer.connect('presenter-hk-' + c.toLowerCase(),
+        { reliable: true, metadata: { role: 'remote' } });
+      remoteClient.conn = conn;
+      var failTimer = setTimeout(function () {
+        if (!remoteClient.data) setStatus(t('connFailed'));
+      }, 20000);
+      conn.on('open', function () { setStatus(t('remoteWaiting')); });
+      conn.on('data', function (msg) {
+        if (msg && msg.type === 'state') {
+          clearTimeout(failTimer);
+          remoteClient.data = msg;
+          setStatus(t('remoteConnected'));
+          drawBody();
+        }
+      });
+      conn.on('close', function () {
+        remoteClient.data = null;
+        setStatus(t('hostGone'));
+        drawBody();
+      });
+      conn.on('error', function () { setStatus(t('connFailed')); });
+    });
+    peer.on('error', function () { setStatus(t('connFailed')); });
+  }
+  if (Core.isValidPairingCode(code)) {
+    connect(code);
+  } else {
+    var input = h('input', { 'class': 'remote-input', type: 'text',
+      placeholder: t('enterCode'), autocapitalize: 'characters', autocomplete: 'off' });
+    body.appendChild(input);
+    body.appendChild(h('button', { 'class': 'wide-btn strong', text: t('connect'),
+      onclick: function () { connect(Core.normalizePairingCode(input.value)); } }));
+    body.appendChild(h('div', { 'class': 'remote-note', text: t('remoteNote') }));
+  }
+  if (navigator.wakeLock) {
+    var acquire = function () { navigator.wakeLock.request('screen').catch(function () {}); };
+    acquire();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') acquire();
+    });
+  }
+}
+
 /* ---------------- demo seed (screenshots / first try) ---------------- */
 function seedDemo() {
   if (state.files.length) return;
@@ -1261,6 +1820,9 @@ load().then(function () {
   if (params.get('tab')) view.tab = params.get('tab');
   if (params.get('file') === '1' && state.files.length) view.fileId = state.files[0].id;
   if (params.get('edit') === '1') view.editMode = true;
+  if (params.get('split') === '1' && params.get('present') === '1') { initPresentWindow(); return; }
+  if (params.has('remote')) { renderRemote(); return; }
+  if (params.get('control') === '1') view.control = true;
   render();
   if (params.get('present') === '1') startPresent(0);
 });

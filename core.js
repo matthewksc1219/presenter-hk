@@ -171,7 +171,41 @@
     return out;
   }
 
+  /* ---- split-screen / phone-remote helpers (v1.2.0) ---- */
+  var PAIR_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; /* 31 chars, no 0/O/1/I/L */
+  function pairingCodeFromBytes(bytes, length) {
+    var n = length || 12, out = '';
+    for (var i = 0; i < n; i++) out += PAIR_ALPHABET[bytes[i % bytes.length] % PAIR_ALPHABET.length];
+    return out;
+  }
+  function normalizePairingCode(code) {
+    return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+  function isValidPairingCode(code) {
+    var c = normalizePairingCode(code);
+    if (c.length !== 12) return false;
+    for (var i = 0; i < c.length; i++) {
+      if (PAIR_ALPHABET.indexOf(c[i]) < 0) return false;
+    }
+    return true;
+  }
+  function clampSlideIndex(idx, total) {
+    if (!total || total < 1) return 0;
+    idx = idx | 0;
+    return Math.max(0, Math.min(total - 1, idx));
+  }
+  /* Remote may only drive playback — whitelist of commands. */
+  function isRemoteCommand(msg) {
+    if (!msg || msg.type !== 'cmd') return false;
+    if (['next', 'prev', 'black', 'exit'].indexOf(msg.cmd) >= 0) return true;
+    return msg.cmd === 'goto' && typeof msg.idx === 'number' && isFinite(msg.idx);
+  }
+
   return { uid: uid, chunkLines: chunkLines, chunkVerses: chunkVerses, verseRef: verseRef,
+           pairingCodeFromBytes: pairingCodeFromBytes,
+           normalizePairingCode: normalizePairingCode,
+           isValidPairingCode: isValidPairingCode,
+           clampSlideIndex: clampSlideIndex, isRemoteCommand: isRemoteCommand,
            buildSlides: buildSlides, defaultSettings: defaultSettings,
            itemTitle: itemTitle,
            itemSlideCount: function (item, settings) { return buildSlides([item], settings).length; }, safeFilename: safeFilename,

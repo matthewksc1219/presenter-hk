@@ -1,7 +1,7 @@
 /* Offline cache: app shell precached; Bible book files cached on first use. */
-var CACHE = 'presenter-replica-v1.1.2';
+var CACHE = 'presenter-replica-v1.2.0';
 var SHELL = ['./', 'index.html', 'style.css', 'core.js', 'app.js',
-  'manifest.webmanifest', 'bible/index.js',
+  'manifest.webmanifest', 'bible/index.js', 'vendor/qrcode.js', 'vendor/peerjs.min.js',
   'icons/icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })
@@ -15,7 +15,7 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(function (hit) {
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
     if (hit) return hit;
     return fetch(e.request).then(function (res) {
       var copy = res.clone();

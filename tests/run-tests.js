@@ -128,4 +128,41 @@ check('no external URLs / ads / tracking in app code', () => {
     assert.ok(!/adsense|googletagmanager|analytics/i.test(src), f + ' tracking');
   }
 });
+
+check('pairing code + remote command whitelist (v1.2.0)', () => {
+  const bytes = new Uint8Array(24).map((_, i) => i * 37 + 11);
+  const code = Core.pairingCodeFromBytes(bytes, 12);
+  assert.strictEqual(code.length, 12);
+  assert.ok(Core.isValidPairingCode(code));
+  assert.ok(Core.isValidPairingCode(code.toLowerCase().replace(/(.{4})/g, '$1 ')));
+  assert.ok(!Core.isValidPairingCode('SHORT'));
+  assert.ok(!Core.isValidPairingCode('OOOOOOOOOOOO')); // O not in alphabet
+  assert.strictEqual(Core.clampSlideIndex(-3, 5), 0);
+  assert.strictEqual(Core.clampSlideIndex(99, 5), 4);
+  assert.strictEqual(Core.clampSlideIndex(2, 0), 0);
+  assert.ok(Core.isRemoteCommand({type:'cmd',cmd:'next'}));
+  assert.ok(Core.isRemoteCommand({type:'cmd',cmd:'goto',idx:3}));
+  assert.ok(!Core.isRemoteCommand({type:'cmd',cmd:'deleteFile'}));
+  assert.ok(!Core.isRemoteCommand({type:'cmd',cmd:'export'}));
+  assert.ok(!Core.isRemoteCommand({type:'state',cmd:'next'}));
+  assert.ok(!Core.isRemoteCommand(null));
+});
+check('v1.2.0 split/remote wiring present, vendor libs local', () => {
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  assert.ok(app.includes("VERSION = '1.2.0'"));
+  assert.ok(sw.includes('presenter-replica-v1.2.0'));
+  assert.ok(app.includes('BroadcastChannel'));
+  assert.ok(app.includes('presenter-hk-'));
+  assert.ok(idx.includes('vendor/peerjs.min.js') && idx.includes('vendor/qrcode.js'));
+  for (const f of ['vendor/peerjs.min.js', 'vendor/qrcode.js', 'vendor/peerjs-LICENSE.txt']) {
+    assert.ok(fs.statSync(path.join(root, f)).size > 500, f);
+  }
+  // trilingual split/remote strings
+  for (const k of ['splitScreen','phoneRemote','splitHelp','remoteHelp','remoteNote']) {
+    assert.strictEqual(app.split(k + ':').length - 1, 3, k + ' x3 languages');
+  }
+});
+
 console.log('\n' + passed + ' tests passed');

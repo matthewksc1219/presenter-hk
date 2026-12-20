@@ -67,3 +67,15 @@ new-punctuation edition) was deliberately not used, because that edition's
 rights basis is less clear; the CrossWire modules above state the 1919
 text and public-domain distribution explicitly. Verse totals (31,103 =
 OT 23,145 + NT 7,958, 1,189 chapters) match the complete Union Version.
+
+## Bundled libraries (v1.2.0 phone remote)
+- PeerJS 1.5.5 (`vendor/peerjs.min.js`, MIT, licence in
+  `vendor/peerjs-LICENSE.txt`): WebRTC data channel for phone remote.
+  Default signalling uses the free PeerJS cloud broker
+  (0.peerjs.com) for signalling only; slide content travels over the
+  encrypted peer-to-peer channel, relayed encrypted via PeerJS TURN
+  only if a direct path is blocked. Self-hosted PeerServer is supported
+  via `?peerhost=&peerport=&peerpath=&peersecure=` URL parameters.
+- QR Code Generator for JavaScript by Kazuhiko Arase
+  (`vendor/qrcode.js`, MIT, copyright header retained in file):
+  pairing QR codes are generated on-device; no external QR service.
