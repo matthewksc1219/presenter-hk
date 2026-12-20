@@ -4,13 +4,13 @@
 (function () {
 'use strict';
 var Core = window.PresenterCore;
-var VERSION = '1.1.0';
+var VERSION = '1.1.1';
 
 var STR = {
 en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',more:'More',
  edit:'Edit',done:'Done',search:'Search',black:'Black',cancel:'Cancel',save:'Save',delete:'Delete',
  rename:'Rename',duplicate:'Duplicate',addToPlaylist:'Add to Playlist',addedToPlaylist:'Added to Playlist',
- newTextFile:'New Text File',importTxt:'Import .txt File',importPhoto:'Import Photo',
+ newTextFile:'New Text File',importTxt:'Import .txt File',importDrive:'Import .txt from Google Drive / Files',openPicker:'Open File Picker',driveHint:'In the file picker, tap Browse, then choose Google Drive on the left (install the Google Drive app and sign in first). iCloud Drive and OneDrive work the same way. You can select multiple .txt files.',importPhoto:'Import Photo',
  importPptx:'Import PowerPoint (.pptx)',blankSlide:'Blank Slide',blackSlide:'Black Slide',
  title:'Title',exportTxt:'Export .txt',share:'Share / Export',noFiles:'No Files',
  noFilesHint:'Tap + to create a text file or import .txt lyrics, photos or PowerPoint.',
@@ -34,7 +34,7 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
 'zh-Hant':{playlist:'播放清單',allFiles:'全部檔案',bible:'聖經',settings:'設定',more:'更多',
  edit:'編輯',done:'完成',search:'搜尋',black:'黑屏',cancel:'取消',save:'儲存',delete:'刪除',
  rename:'改名',duplicate:'複製',addToPlaylist:'加入播放清單',addedToPlaylist:'已加入播放清單',
- newTextFile:'新增文字檔',importTxt:'匯入 .txt 檔案',importPhoto:'匯入相片',
+ newTextFile:'新增文字檔',importTxt:'匯入 .txt 檔案',importDrive:'從 Google Drive／檔案匯入 .txt',openPicker:'開啟檔案選擇器',driveHint:'喺檔案選擇器撳「瀏覽」，再喺左邊揀 Google Drive（要先裝 Google Drive App 並登入）。iCloud Drive 同 OneDrive 都係同一入口。可以一次過揀多個 .txt 檔案。',importPhoto:'匯入相片',
  importPptx:'匯入 PowerPoint (.pptx)',blankSlide:'空白頁',blackSlide:'黑屏頁',
  title:'標題',exportTxt:'匯出 .txt',share:'分享／匯出',noFiles:'未有檔案',
  noFilesHint:'撳 + 新增文字檔，或匯入 .txt 歌詞、相片、PowerPoint。',
@@ -58,7 +58,7 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
 'zh-Hans':{playlist:'播放列表',allFiles:'全部文件',bible:'圣经',settings:'设置',more:'更多',
  edit:'编辑',done:'完成',search:'搜索',black:'黑屏',cancel:'取消',save:'保存',delete:'删除',
  rename:'重命名',duplicate:'复制',addToPlaylist:'加入播放列表',addedToPlaylist:'已加入播放列表',
- newTextFile:'新建文本文件',importTxt:'导入 .txt 文件',importPhoto:'导入照片',
+ newTextFile:'新建文本文件',importTxt:'导入 .txt 文件',importDrive:'从 Google Drive／文件导入 .txt',openPicker:'打开文件选择器',driveHint:'在文件选择器点「浏览」，再在左边选 Google Drive（要先装 Google Drive App 并登录）。iCloud Drive 和 OneDrive 也是同一入口。可以一次选多个 .txt 文件。',importPhoto:'导入照片',
  importPptx:'导入 PowerPoint (.pptx)',blankSlide:'空白页',blackSlide:'黑屏页',
  title:'标题',exportTxt:'导出 .txt',share:'分享／导出',noFiles:'暂无文件',
  noFilesHint:'点 + 新建文本文件，或导入 .txt 歌词、照片、PowerPoint。',
@@ -533,20 +533,36 @@ function fileMenu(f) {
   actions.push({ label: t('delete'), danger: true, fn: function () { confirmDeleteFile(f); } });
   actionSheet(f.title, actions);
 }
+function importTxtFiles(files) {
+  Promise.all(files.map(function (file) {
+    return file.text().then(function (txt) {
+      return { id: Core.uid(), type: 'text',
+               title: file.name.replace(/\.txt$/i, ''),
+               body: txt.replace(/^\uFEFF/, '') };
+    });
+  })).then(function (items) {
+    var taken = {};
+    state.files.forEach(function (f) { taken[f.title] = true; });
+    items.forEach(function (item) {
+      var base = item.title, n = 2;
+      while (taken[item.title]) item.title = base + ' (' + (n++) + ')';
+      taken[item.title] = true;
+    });
+    state.files.push.apply(state.files, items); save(); render();
+    toast(t('imported') + ' × ' + items.length);
+  }).catch(function () { toast(t('fileError')); });
+}
 function addFileMenu() {
   actionSheet(t('allFiles'), [
     { label: t('newTextFile'), fn: function () { textEditor(null); } },
     { label: t('importTxt'), fn: function () {
-      pickFile('.txt,text/plain', true, function (files) {
-        Promise.all(files.map(function (file) {
-          return file.text().then(function (txt) {
-            return { id: Core.uid(), type: 'text',
-                     title: file.name.replace(/\.txt$/i, ''), body: txt };
-          });
-        })).then(function (items) {
-          state.files.push.apply(state.files, items); save(); render(); toast(t('imported'));
-        }).catch(function () { toast(t('fileError')); });
-      });
+      pickFile('.txt,text/plain', true, importTxtFiles);
+    }},
+    { label: t('importDrive'), fn: function () {
+      actionSheet(t('driveHint'), [
+        { label: t('openPicker'), fn: function () {
+          pickFile('.txt,text/plain', true, importTxtFiles);
+        } }]);
     }},
     { label: t('importPhoto'), fn: function () {
       pickFile('image/*', true, function (files) {

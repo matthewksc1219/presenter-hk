@@ -115,7 +115,7 @@ main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:0 0 32px}
   border-bottom:.5px solid var(--cell-border);background:transparent}
 .action-sheet button:last-child{border-bottom:0}
 .action-sheet .sheet-title{padding:12px 16px;font-size:13px;color:#6d6d72;text-align:center;
-  border-bottom:.5px solid var(--cell-border);line-height:1.4}
+  border-bottom:.5px solid var(--cell-border);line-height:1.4;white-space:pre-line}
 .action-sheet button.danger{color:var(--danger)}
 .action-sheet button.cancel{font-weight:600}
 
