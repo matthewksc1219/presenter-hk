@@ -1,0 +1,105 @@
+/* Node tests for core logic + Bible data integrity. */
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const Core = require('../core.js');
+let passed = 0;
+function check(name, fn) { fn(); passed++; console.log('ok -', name); }
+
+check('chunkLines respects lines-per-slide and paragraphs', () => {
+  assert.deepStrictEqual(Core.chunkLines('a\nb\nc\nd\ne', 4), [['a','b','c','d'],['e']]);
+  assert.deepStrictEqual(Core.chunkLines('a\nb\n\nc', 4), [['a','b'],['c']]);
+  assert.deepStrictEqual(Core.chunkLines('a\nb\n\nc', 0), [['a','b','c']]); // All
+  assert.deepStrictEqual(Core.chunkLines('', 4), []);
+});
+check('chunkVerses', () => {
+  const v = [1,2,3,4,5].map(n => ({n, text:'v'+n}));
+  assert.strictEqual(Core.chunkVerses(v, 2).length, 3);
+  assert.strictEqual(Core.chunkVerses(v, 1).length, 5);
+});
+check('defaults match original screenshots', () => {
+  const s = Core.defaultSettings();
+  assert.strictEqual(s.font, 'Helvetica');
+  assert.strictEqual(s.size, 40);
+  assert.strictEqual(s.textColor, '#ffff00');
+  assert.strictEqual(s.align, 'center');
+  assert.strictEqual(s.linesPerSlide, 4);
+  assert.strictEqual(s.showTitle, 'never');
+  assert.strictEqual(s.versesPerSlide, 2);
+  assert.strictEqual(s.shadow, 0);
+});
+check('buildSlides show-title modes', () => {
+  const f = [{id:'1',type:'text',title:'Song',body:'l1\nl2\nl3\nl4\nl5'}];
+  const s = Core.defaultSettings();
+  assert.deepStrictEqual(Core.buildSlides(f, s).map(x => x.footer), ['', '']);
+  s.showTitle = 'first';
+  assert.deepStrictEqual(Core.buildSlides(f, s).map(x => x.footer), ['Song', '']);
+  s.showTitle = 'always';
+  assert.deepStrictEqual(Core.buildSlides(f, s).map(x => x.footer), ['Song', 'Song']);
+});
+check('buildSlides bible/blank/black/image/pptx', () => {
+  const s = Core.defaultSettings();
+  const files = [
+    {id:'b',type:'bible',title:'John 3:16-17',translation:'WEB',bookName:'John',chapter:3,
+     verses:[{n:16,text:'a'},{n:17,text:'b'},{n:18,text:'c'}]},
+    {id:'k',type:'black',title:'Black Slide'},
+    {id:'n',type:'blank',title:'Blank Slide'},
+    {id:'i',type:'image',title:'Photo',dataUrl:'data:x'},
+    {id:'p',type:'pptx',title:'Deck',slides:[{texts:['hi'],image:null},{texts:[],image:'data:y'}]}
+  ];
+  const slides = Core.buildSlides(files, s);
+  assert.strictEqual(slides.length, 2 + 1 + 1 + 1 + 2);
+  assert.strictEqual(slides[0].footer, 'John 3:16-17 (WEB)');
+  assert.strictEqual(slides[2].kind, 'black');
+  assert.strictEqual(slides[4].kind, 'image'); assert.strictEqual(slides[6].kind, 'image');
+});
+check('zipStore produces valid zip structure', () => {
+  const zip = Core.zipStore([{name:'a.txt', data:new TextEncoder().encode('hello')}]);
+  const dv = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+  assert.strictEqual(dv.getUint32(0, true), 0x04034b50);
+  assert.strictEqual(dv.getUint32(zip.length - 22, true), 0x06054b50);
+  assert.strictEqual(Core.crc32(new TextEncoder().encode('123456789')), 0xCBF43926);
+});
+check('safeFilename', () => {
+  assert.strictEqual(Core.safeFilename('a/b:c'), 'a-b-c');
+  assert.strictEqual(Core.safeFilename(''), 'presentation');
+});
+
+/* Bible data integrity: 66 books x 3 translations, known verse totals */
+const root = path.join(__dirname, '..');
+const indexSrc = fs.readFileSync(path.join(root, 'bible/index.js'), 'utf8');
+const BIBLE_INDEX = JSON.parse(indexSrc.slice(indexSrc.indexOf('=') + 1, -2));
+check('bible index: 66 books, verse totals', () => {
+  assert.strictEqual(BIBLE_INDEX.books.length, 66);
+  assert.strictEqual(BIBLE_INDEX.translations.ASV.totalVerses, 31086);
+  assert.strictEqual(BIBLE_INDEX.translations.KJV.totalVerses, 31102);
+  assert.strictEqual(BIBLE_INDEX.translations.WEB.totalVerses, 31098);
+});
+function loadBook(tr, code) {
+  const src = fs.readFileSync(path.join(root, 'bible', tr, code + '.js'), 'utf8');
+  return JSON.parse(src.slice(src.indexOf(',[') + 1, src.lastIndexOf(');')));
+}
+check('bible full text spot checks', () => {
+  for (const tr of ['ASV', 'KJV', 'WEB']) {
+    assert.strictEqual(fs.readdirSync(path.join(root, 'bible', tr)).length, 66, tr + ' book files');
+    const gen = loadBook(tr, 'GEN');
+    assert.strictEqual(gen.length, 50, tr + ' Genesis chapters');
+    assert.ok(/beginning,? God created/i.test(gen[0][0]), tr + ' Gen 1:1');
+    const psa = loadBook(tr, 'PSA');
+    assert.strictEqual(psa.length, 150, tr + ' Psalms chapters');
+    assert.ok(/shepherd/i.test(psa[22][0]), tr + ' Ps 23:1');
+    const rev = loadBook(tr, 'REV');
+    assert.strictEqual(rev.length, 22, tr + ' Revelation chapters');
+    assert.ok(rev[21][20].length > 10, tr + ' Rev 22:21 present (end of Bible)');
+    const jhn = loadBook(tr, 'JHN');
+    assert.ok(/loved the world/i.test(jhn[2][15]), tr + ' John 3:16');
+  }
+});
+check('no external URLs / ads / tracking in app code', () => {
+  for (const f of ['index.html', 'app.js', 'core.js', 'style.css', 'sw.js']) {
+    const src = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.ok(!/https?:\/\//.test(src), f + ' must not reference external URLs');
+    assert.ok(!/adsense|googletagmanager|analytics/i.test(src), f + ' tracking');
+  }
+});
+console.log('\n' + passed + ' tests passed');

@@ -1,0 +1,1210 @@
+/* Presenter — simplified replica of the original Limelight iPad workflow.
+   Tabs: Playlist / All Files / Bible / Settings / More (per original screenshots).
+   Internal build. No ads, no tracking, no external requests. Data on device only. */
+(function () {
+'use strict';
+var Core = window.PresenterCore;
+var VERSION = '1.0.0';
+
+var STR = {
+en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',more:'More',
+ edit:'Edit',done:'Done',search:'Search',black:'Black',cancel:'Cancel',save:'Save',delete:'Delete',
+ rename:'Rename',duplicate:'Duplicate',addToPlaylist:'Add to Playlist',addedToPlaylist:'Added to Playlist',
+ newTextFile:'New Text File',importTxt:'Import .txt File',importPhoto:'Import Photo',
+ importPptx:'Import PowerPoint (.pptx)',blankSlide:'Blank Slide',blackSlide:'Black Slide',
+ title:'Title',exportTxt:'Export .txt',share:'Share / Export',noFiles:'No Files',
+ noFilesHint:'Tap + to create a text file or import .txt lyrics, photos or PowerPoint.',
+ emptyPlaylist:'Playlist is empty',emptyPlaylistHint:'Add files from All Files (tap the i button), or add a Bible verse from the Bible tab.',
+ present:'Present',exit:'Exit',deleteFileQ:'Delete this file?',removeFromPlaylist:'Remove from Playlist',
+ book:'Book:',startVerse:'Start Verse:',endVerse:'End Verse:',translation:'Translation:',
+ text:'Text:',textAlign:'Text Align:',linesSlide:'Lines/Slide:',showTitle:'Show Title:',
+ versesSlide:'Verses/Slide:',background:'Background:',textShadow:'Text Shadow:',
+ left:'Left',center:'Center',right:'Right',all:'All',never:'Never',firstSlide:'First Slide',
+ always:'Always',color:'Color',fade:'Fade',photos:'Photos',choosePhoto:'Choose Photo',
+ bgColor:'Background Color:',fadeTo:'Fade To:',outputRatio:'Output Ratio:',safeMargin:'Safe Margin:',
+ followScreen:'Screen',language:'Language',exportImages:'Export Playlist Slides as Images',
+ exportBackup:'Export Backup File',importBackup:'Import Backup File',help:'AirPlay / HDMI Help',
+ imported:'Imported',saved:'Saved',fileError:'Could not read that file.',
+ pptOld:'Old .ppt files are not supported. Please save as .pptx first.',
+ pptxWarn:'PowerPoint imported: text and pictures extracted slide by slide. Animations, SmartArt, charts and exact layout cannot be reproduced.',
+ version:'Version',loading:'Loading…',verseMissing:'(verse not in this translation)',
+ moreNote:'Simplified replica of the classic iPad presentation workflow: song lyrics (.txt), Bible verses (ASV / KJV / WEB), blank/black slides, colour/fade/photo backgrounds, photos and PowerPoint, presented full-screen over AirPlay or HDMI.\n\nBible texts are public domain, courtesy of eBible.org. No ads, no tracking; everything is stored only on this device. Use Export Backup and the Files app / AirDrop / iCloud Drive to move files — the modern equivalent of iTunes file sync.',
+ helpBody:'1. AirPlay: swipe down for Control Centre, tap Screen Mirroring, choose your Apple TV.\n2. HDMI: connect an HDMI adapter/cable to the TV or projector; the iPad mirrors automatically.\n3. In Playlist, tap a slide in the filmstrip, then tap the screen icon (top left) to present full-screen. Tap right/left, swipe, or use arrow keys. The Black button blacks out the output.\n\nNote: a web app cannot change the projector resolution. If the picture does not fill the screen, adjust the TV/projector aspect setting, or change Output Ratio in Settings.',
+ exportImagesHint:'Saves each playlist slide as a PNG (zip). On iPad, unzip in Files, then save to Photos.'},
+'zh-Hant':{playlist:'播放清單',allFiles:'全部檔案',bible:'聖經',settings:'設定',more:'更多',
+ edit:'編輯',done:'完成',search:'搜尋',black:'黑屏',cancel:'取消',save:'儲存',delete:'刪除',
+ rename:'改名',duplicate:'複製',addToPlaylist:'加入播放清單',addedToPlaylist:'已加入播放清單',
+ newTextFile:'新增文字檔',importTxt:'匯入 .txt 檔案',importPhoto:'匯入相片',
+ importPptx:'匯入 PowerPoint (.pptx)',blankSlide:'空白頁',blackSlide:'黑屏頁',
+ title:'標題',exportTxt:'匯出 .txt',share:'分享／匯出',noFiles:'未有檔案',
+ noFilesHint:'撳 + 新增文字檔，或匯入 .txt 歌詞、相片、PowerPoint。',
+ emptyPlaylist:'播放清單未有項目',emptyPlaylistHint:'喺「全部檔案」撳 i 加入檔案，或喺「聖經」分頁加入經文。',
+ present:'播放',exit:'退出',deleteFileQ:'刪除呢個檔案？',removeFromPlaylist:'由 Playlist 移除',
+ book:'書卷：',startVerse:'開始經文：',endVerse:'結束經文：',translation:'譯本：',
+ text:'文字：',textAlign:'文字對齊：',linesSlide:'每頁行數：',showTitle:'顯示標題：',
+ versesSlide:'每頁節數：',background:'背景：',textShadow:'文字陰影：',
+ left:'左',center:'中',right:'右',all:'全部',never:'永不',firstSlide:'第一頁',
+ always:'每頁',color:'純色',fade:'漸變',photos:'相片',choosePhoto:'揀相片',
+ bgColor:'背景顏色：',fadeTo:'漸變至：',outputRatio:'輸出比例：',safeMargin:'安全邊距：',
+ followScreen:'跟隨螢幕',language:'語言',exportImages:'匯出播放清單投影片圖片',
+ exportBackup:'匯出備份檔',importBackup:'匯入備份檔',help:'AirPlay／HDMI 說明',
+ imported:'已匯入',saved:'已儲存',fileError:'讀唔到呢個檔案。',
+ pptOld:'唔支援舊 .ppt 檔案，請先另存為 .pptx。',
+ pptxWarn:'PowerPoint 已匯入：逐頁抽取文字同圖片。動畫、SmartArt、圖表同準確版面無法還原。',
+ version:'版本',loading:'載入中…',verseMissing:'（此譯本冇呢節）',
+ moreNote:'經典 iPad 投影流程嘅簡化複刻：歌詞（.txt）、聖經經文（ASV／KJV／WEB）、空白／黑屏頁、純色／漸變／相片背景、相片同 PowerPoint，全屏經 AirPlay 或 HDMI 投影。\n\n聖經文本為公版，由 eBible.org 提供。冇廣告、冇追蹤；全部資料只存喺呢部裝置。用匯出備份加「檔案」App／AirDrop／iCloud Drive 搬檔案，即現代版 iTunes 檔案同步。',
+ helpBody:'1. AirPlay：向下滑開控制中心，撳「螢幕鏡像輸出」，揀 Apple TV。\n2. HDMI：用 HDMI 轉接器／線接電視或投影機，iPad 會自動鏡像。\n3. 喺播放清單撳下方投影片，再撳左上螢幕圖示全屏播放。撳右／左、滑動或方向鍵轉頁；黑屏掣可即時黑屏。\n\n注意：WebApp 唔可以改投影機解像度。如畫面唔填滿，請調校電視／投影機比例，或喺設定改輸出比例。',
+ exportImagesHint:'將播放清單每頁存成 PNG（zip）。喺 iPad 用「檔案」解壓，再存入相簿。'},
+'zh-Hans':{playlist:'播放列表',allFiles:'全部文件',bible:'圣经',settings:'设置',more:'更多',
+ edit:'编辑',done:'完成',search:'搜索',black:'黑屏',cancel:'取消',save:'保存',delete:'删除',
+ rename:'重命名',duplicate:'复制',addToPlaylist:'加入播放列表',addedToPlaylist:'已加入播放列表',
+ newTextFile:'新建文本文件',importTxt:'导入 .txt 文件',importPhoto:'导入照片',
+ importPptx:'导入 PowerPoint (.pptx)',blankSlide:'空白页',blackSlide:'黑屏页',
+ title:'标题',exportTxt:'导出 .txt',share:'分享／导出',noFiles:'暂无文件',
+ noFilesHint:'点 + 新建文本文件，或导入 .txt 歌词、照片、PowerPoint。',
+ emptyPlaylist:'播放列表暂无项目',emptyPlaylistHint:'在「全部文件」点 i 加入文件，或在「圣经」页加入经文。',
+ present:'播放',exit:'退出',deleteFileQ:'删除这个文件？',removeFromPlaylist:'从 Playlist 移除',
+ book:'书卷：',startVerse:'开始经文：',endVerse:'结束经文：',translation:'译本：',
+ text:'文字：',textAlign:'文字对齐：',linesSlide:'每页行数：',showTitle:'显示标题：',
+ versesSlide:'每页节数：',background:'背景：',textShadow:'文字阴影：',
+ left:'左',center:'中',right:'右',all:'全部',never:'永不',firstSlide:'第一页',
+ always:'每页',color:'纯色',fade:'渐变',photos:'照片',choosePhoto:'选择照片',
+ bgColor:'背景颜色：',fadeTo:'渐变至：',outputRatio:'输出比例：',safeMargin:'安全边距：',
+ followScreen:'跟随屏幕',language:'语言',exportImages:'导出播放列表幻灯片图片',
+ exportBackup:'导出备份文件',importBackup:'导入备份文件',help:'AirPlay／HDMI 说明',
+ imported:'已导入',saved:'已保存',fileError:'无法读取该文件。',
+ pptOld:'不支持旧 .ppt 文件，请先另存为 .pptx。',
+ pptxWarn:'PowerPoint 已导入：逐页提取文字和图片。动画、SmartArt、图表和准确版面无法还原。',
+ version:'版本',loading:'载入中…',verseMissing:'（此译本无此节）',
+ moreNote:'经典 iPad 投影流程的简化复刻：歌词（.txt）、圣经经文（ASV／KJV／WEB）、空白／黑屏页、纯色／渐变／照片背景、照片和 PowerPoint，全屏经 AirPlay 或 HDMI 投影。\n\n圣经文本为公版，由 eBible.org 提供。无广告、无追踪；全部资料只存于此设备。用导出备份加「文件」App／AirDrop／iCloud Drive 搬移文件，即现代版 iTunes 文件同步。',
+ helpBody:'1. AirPlay：向下滑开控制中心，点「屏幕镜像」，选择 Apple TV。\n2. HDMI：用 HDMI 适配器／线连接电视或投影机，iPad 会自动镜像。\n3. 在 Playlist 点 filmstrip 幻灯片，再点左上屏幕图标全屏播放。点右／左、滑动或方向键翻页；Black 按钮黑屏。\n\n注意：WebApp 不能更改投影机分辨率。如画面未填满，请调整电视／投影机比例，或在 Settings 更改 Output Ratio。',
+ exportImagesHint:'将播放列表每页存为 PNG（zip）。在 iPad 上用「文件」解压，再存入相簿。'}
+};
+var lang = localStorage.getItem('presenter-lang') || 'zh-Hant';
+function t(k){ return (STR[lang] && STR[lang][k]) || STR.en[k] || k; }
+
+/* ---------------- state ---------------- */
+var state = { files: [], playlist: [], settings: Core.defaultSettings(),
+  bible: { translation: 'WEB', book: 'GEN', startCh: 1, startV: 1, endCh: 1, endV: 1 } };
+var view = { tab: 'playlist', fileId: null, editMode: false, search: '',
+             selSlide: 0, blackout: false, showStrip: true };
+var saveTimer = null;
+
+function idb(op, arg) {
+  return new Promise(function (resolve, reject) {
+    var req = indexedDB.open('presenter-replica', 1);
+    req.onupgradeneeded = function () { req.result.createObjectStore('kv'); };
+    req.onerror = function () { reject(req.error); };
+    req.onsuccess = function () {
+      var db = req.result;
+      var tx = db.transaction('kv', op === 'get' ? 'readonly' : 'readwrite');
+      var r = op === 'get' ? tx.objectStore('kv').get('state2')
+                           : tx.objectStore('kv').put(arg, 'state2');
+      r.onsuccess = function () { resolve(r.result); db.close(); };
+      r.onerror = function () { reject(r.error); };
+    };
+  });
+}
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () {
+    idb('put', JSON.parse(JSON.stringify(state))).catch(function () {
+      try { localStorage.setItem('presenter-state2', JSON.stringify(state)); } catch (e) {}
+    });
+  }, 250);
+}
+function load() {
+  var timeout = new Promise(function (res) { setTimeout(res, 900); });
+  return Promise.race([idb('get'), timeout]).then(function (s) {
+    if (s && s.files) { state = s; state.settings = Object.assign(Core.defaultSettings(), s.settings); }
+  }).catch(function () {
+    try { var s = JSON.parse(localStorage.getItem('presenter-state2'));
+      if (s && s.files) state = s; } catch (e) {}
+  });
+}
+function fileById(id) { return state.files.filter(function (f) { return f.id === id; })[0]; }
+function playlistFiles() {
+  return state.playlist.map(function (e) { return fileById(e.fileId); }).filter(Boolean);
+}
+function playlistSlides() { return Core.buildSlides(playlistFiles(), state.settings); }
+function firstLine(f) {
+  if (f.type === 'text') return (f.body || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean)[0] || '';
+  if (f.type === 'bible') return (f.verses && f.verses[0] && f.verses[0].text) || '';
+  if (f.type === 'pptx') return (f.slides && f.slides[0] && f.slides[0].texts.join(' ')) || '';
+  return '';
+}
+
+/* ---------------- DOM helpers ---------------- */
+function h(tag, attrs, children) {
+  var el = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) {
+    if (k === 'class') el.className = attrs[k];
+    else if (k === 'text') el.textContent = attrs[k];
+    else if (k === 'html') el.innerHTML = attrs[k];
+    else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), attrs[k]);
+    else if (k === 'style') el.style.cssText = attrs[k];
+    else if (attrs[k] != null) el.setAttribute(k, attrs[k]);
+  });
+  (children || []).forEach(function (c) {
+    if (c == null) return;
+    el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  });
+  return el;
+}
+function toast(msg) {
+  var el = h('div', { 'class': 'toast', text: msg });
+  document.body.appendChild(el);
+  setTimeout(function () { el.remove(); }, 2800);
+}
+function navbar(title, left, center, right) {
+  return h('div', { 'class': 'navbar' }, [h('div', { 'class': 'navbar-inner' }, [
+    h('div', { 'class': 'side' }, left ? [left] : []),
+    center || h('h1', { text: title }),
+    h('div', { 'class': 'side right' }, right ? [right] : [])
+  ])]);
+}
+function seg(options, current, fn, cls) {
+  return h('div', { 'class': 'seg' + (cls ? ' ' + cls : '') }, options.map(function (o) {
+    return h('button', { 'class': String(o[0]) === String(current) ? 'on' : '',
+      onclick: function () { fn(o[0]); } }, [o[1]]);
+  }));
+}
+function openSheet(content) {
+  closeSheet();
+  var backdrop = h('div', { 'class': 'sheet-backdrop',
+    onclick: function (e) { if (e.target === backdrop) closeSheet(); } },
+    [h('div', { 'class': 'sheet' }, [content])]);
+  document.getElementById('sheet-root').appendChild(backdrop);
+}
+function closeSheet() { document.getElementById('sheet-root').innerHTML = ''; }
+function actionSheet(title, actions) {
+  var box = h('div', { 'class': 'group-box' });
+  if (title) box.appendChild(h('div', { 'class': 'sheet-title', text: title }));
+  actions.forEach(function (a) {
+    box.appendChild(h('button', { 'class': a.danger ? 'danger' : '',
+      onclick: function () { closeSheet(); a.fn(); } }, [a.label]));
+  });
+  openSheet(h('div', { 'class': 'action-sheet' }, [box,
+    h('div', { 'class': 'group-box' }, [
+      h('button', { 'class': 'cancel', onclick: closeSheet }, [t('cancel')])])]));
+}
+var fileCb = null;
+function pickFile(accept, multiple, cb) {
+  var input = document.getElementById('file-input');
+  input.value = ''; input.accept = accept; input.multiple = !!multiple;
+  fileCb = cb; input.click();
+}
+document.getElementById('file-input').addEventListener('change', function (e) {
+  if (fileCb && e.target.files.length) fileCb(Array.prototype.slice.call(e.target.files));
+  fileCb = null;
+});
+function download(blob, filename) {
+  if (navigator.share && /iPad|iPhone/.test(navigator.userAgent) && blob.type !== 'application/json') {
+    var file = new File([blob], filename, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch(function () {});
+      return;
+    }
+  }
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function readAsDataURL(file) {
+  return new Promise(function (res, rej) {
+    var r = new FileReader();
+    r.onload = function () { res(r.result); };
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+function imageFileToDataURL(file, maxDim) {
+  return readAsDataURL(file).then(function (url) {
+    return new Promise(function (res) {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, (maxDim || 1920) / Math.max(img.width, img.height));
+        if (scale >= 1 && file.size < 1500000) return res(url);
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = function () { res(url); };
+      img.src = url;
+    });
+  });
+}
+
+/* ---------------- slide face ---------------- */
+function slideFace(slide, settings) {
+  var face = h('div', { 'class': 'slide-face' });
+  if (slide.kind === 'black') { face.style.background = '#000'; return face; }
+  if (slide.kind === 'image' && slide.image) {
+    face.style.background = '#000';
+    face.appendChild(h('img', { 'class': 'full', src: slide.image, alt: '' }));
+  } else {
+    if (settings.bgType === 'photos' && settings.bgImage) {
+      face.appendChild(h('img', { 'class': 'bgimg', src: settings.bgImage, alt: '' }));
+    } else if (settings.bgType === 'fade') {
+      face.style.background = 'linear-gradient(180deg,' + settings.bgColor + ',' + settings.bgColor2 + ')';
+    } else {
+      face.style.background = settings.bgColor;
+    }
+    if (slide.image) {
+      var img = h('img', { 'class': 'bgimg', src: slide.image, alt: '' });
+      img.style.objectFit = 'contain';
+      face.appendChild(img);
+    }
+  }
+  if (slide.kind !== 'image' || slide.footer) {
+    var lines = h('div', { 'class': 'lines' });
+    lines.style.color = settings.textColor;
+    lines.style.textAlign = settings.align;
+    lines.style.fontFamily = settings.font + ',Helvetica,Arial,sans-serif';
+    if (settings.shadow > 0) {
+      var d = settings.shadow;
+      lines.style.textShadow = d + 'px ' + d + 'px ' + (d * 1.5) + 'px ' + settings.shadowColor;
+    }
+    lines.textContent = (slide.lines || []).join('\n');
+    face.appendChild(lines);
+    if (slide.footer) {
+      var f = h('div', { 'class': 'footer', text: slide.footer });
+      f.style.color = settings.textColor;
+      f.style.fontFamily = settings.font + ',Helvetica,Arial,sans-serif';
+      face.appendChild(f);
+    }
+  }
+  return face;
+}
+function fitSlideText(face, settings) {
+  var lines = face.querySelector('.lines');
+  if (!lines || !lines.textContent) return;
+  /* original Size 40 on 1024x768 iPad: scale with stage height */
+  var size = settings.size * (face.clientHeight / 768);
+  if (face.clientHeight < 260) size = Math.max(11, face.clientHeight * 0.11);
+  lines.style.fontSize = size + 'px';
+  var guard = 0;
+  while ((lines.scrollHeight > face.clientHeight * 0.88 ||
+          lines.scrollWidth > face.clientWidth * 0.95) && size > 9 && guard++ < 80) {
+    size *= 0.95;
+    lines.style.fontSize = size + 'px';
+  }
+  var footer = face.querySelector('.footer');
+  if (footer) footer.style.fontSize = Math.max(10, size * 0.45) + 'px';
+}
+function fitAllFaces(root) {
+  requestAnimationFrame(function () {
+    (root || document).querySelectorAll('.slide-face').forEach(function (face) {
+      fitSlideText(face, state.settings);
+    });
+  });
+}
+
+/* ---------------- tab bar + render dispatch ---------------- */
+var ICONS = {
+  playlist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  files: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l2-3h14l2 3v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 8h18"/></svg>',
+  bible: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 7v8M9 10h6"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  strip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12"/><path d="M8 6v12M13 6v12"/></svg>',
+  screen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="12"/><path d="M9 21h6"/></svg>',
+  share: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3M8 6l4-4 4 4"/><path d="M5 12v8h14v-8"/></svg>'
+};
+function tabbar() {
+  var tabs = [['playlist', t('playlist'), ICONS.playlist], ['files', t('allFiles'), ICONS.files],
+              ['bible', t('bible'), ICONS.bible], ['settings', t('settings'), ICONS.settings],
+              ['more', t('more'), ICONS.more]];
+  return h('div', { 'class': 'tabbar' }, tabs.map(function (tab) {
+    return h('button', { 'class': view.tab === tab[0] ? 'on' : '',
+      onclick: function () { view.tab = tab[0]; view.fileId = null; view.editMode = false; render(); } },
+      [h('span', { html: tab[2] }), tab[1]]);
+  }));
+}
+function render() {
+  var app = document.getElementById('app');
+  app.innerHTML = '';
+  app.className = view.fileId ? 'files' : view.tab;
+  document.documentElement.lang = lang;
+  if (view.fileId && fileById(view.fileId)) renderFileView(app, fileById(view.fileId));
+  else if (view.tab === 'playlist') renderPlaylist(app);
+  else if (view.tab === 'files') renderFiles(app);
+  else if (view.tab === 'bible') renderBible(app);
+  else if (view.tab === 'settings') renderSettings(app);
+  else renderMore(app);
+  app.appendChild(tabbar());
+  fitAllFaces(app);
+}
+
+/* ---------------- Playlist ---------------- */
+function renderPlaylist(app) {
+  var slides = playlistSlides();
+  if (view.selSlide >= slides.length) view.selSlide = Math.max(0, slides.length - 1);
+  var leftSeg = h('div', { 'class': 'icon-seg' }, [
+    h('button', { 'class': view.showStrip ? 'on' : '', html: ICONS.strip,
+      onclick: function () { view.showStrip = !view.showStrip; render(); } }),
+    h('button', { html: ICONS.screen,
+      onclick: function () { if (slides.length) startPresent(view.selSlide); } })
+  ]);
+  var center = h('div', { 'class': 'nav-seg' }, [
+    h('button', { 'class': view.blackout ? 'on' : '',
+      onclick: function () { view.blackout = true; render(); } }, [t('black')]),
+    h('button', { 'class': !view.blackout ? 'on' : '',
+      onclick: function () { view.blackout = false; render(); } }, [t('playlist')])
+  ]);
+  app.appendChild(navbar('', leftSeg,
+    h('div', { style: 'flex:1;display:flex;justify-content:center' }, [center]),
+    h('button', { onclick: function () { view.editMode = !view.editMode; render(); } },
+      [view.editMode ? t('done') : t('edit')])));
+  var wrap = h('div', { 'class': 'playlist-wrap' });
+  var list = h('div', { 'class': 'playlist-list' });
+  if (!state.playlist.length) {
+    list.appendChild(h('div', { 'class': 'empty' }, [
+      h('span', { 'class': 'big', text: '☰' }), t('emptyPlaylist'),
+      h('div', { text: t('emptyPlaylistHint') })]));
+  }
+  state.playlist.forEach(function (entry, i) {
+    var f = fileById(entry.fileId);
+    if (!f) return;
+    var rowKids = [];
+    if (view.editMode) {
+      rowKids.push(h('button', { 'class': 'minus', text: '−', onclick: function (e) {
+        e.stopPropagation();
+        state.playlist.splice(i, 1); save(); render();
+      }}));
+    }
+    rowKids.push(h('div', { 'class': 'grow' }, [
+      h('div', { 'class': 'ftitle', text: f.title }),
+      h('div', { 'class': 'fsub', text: firstLine(f) })
+    ]));
+    if (view.editMode) {
+      rowKids.push(h('button', { text: '↑', onclick: function (e) {
+        e.stopPropagation(); movePlaylist(i, -1); }}));
+      rowKids.push(h('button', { text: '↓', onclick: function (e) {
+        e.stopPropagation(); movePlaylist(i, 1); }}));
+    }
+    list.appendChild(h('div', { 'class': 'file-row', onclick: function () {
+      /* jump filmstrip to this file's first slide */
+      var before = Core.buildSlides(playlistFiles().slice(0, i), state.settings).length;
+      view.selSlide = before; view.blackout = false; render();
+      var sel = document.querySelector('.film-slide.sel');
+      if (sel) sel.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }}, rowKids));
+  });
+  wrap.appendChild(list);
+  if (view.showStrip) {
+    var strip = h('div', { 'class': 'strip' });
+    slides.forEach(function (slide, i) {
+      var el = h('div', { 'class': 'film-slide' + (i === view.selSlide && !view.blackout ? ' sel' : ''),
+        onclick: function () { view.selSlide = i; view.blackout = false; render(); },
+        ondblclick: function () { startPresent(i); } },
+        [slideFace(view.blackout ? { kind: 'black' } : slide, state.settings)]);
+      strip.appendChild(el);
+    });
+    if (!slides.length) {
+      strip.appendChild(h('div', { style: 'color:#888;padding:70px 30px', text: t('emptyPlaylist') }));
+    }
+    wrap.appendChild(h('div', { 'class': 'filmstrip' }, [
+      h('button', { 'class': 'arrow', text: '◀', onclick: function () {
+        view.selSlide = Math.max(0, view.selSlide - 1); view.blackout = false; render();
+        scrollStrip(); }}),
+      strip,
+      h('button', { 'class': 'arrow', text: '▶', onclick: function () {
+        view.selSlide = Math.min(slides.length - 1, view.selSlide + 1); view.blackout = false; render();
+        scrollStrip(); }})
+    ]));
+  }
+  app.appendChild(wrap);
+}
+function scrollStrip() {
+  var sel = document.querySelector('.film-slide.sel');
+  if (sel) sel.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+function movePlaylist(i, dir) {
+  var j = i + dir;
+  if (j < 0 || j >= state.playlist.length) return;
+  var tmp = state.playlist[i]; state.playlist[i] = state.playlist[j]; state.playlist[j] = tmp;
+  save(); render();
+}
+
+/* ---------------- All Files ---------------- */
+function sortedFiles() {
+  var q = view.search.trim().toLowerCase();
+  return state.files.filter(function (f) {
+    return !q || f.title.toLowerCase().indexOf(q) >= 0 ||
+      firstLine(f).toLowerCase().indexOf(q) >= 0;
+  }).slice().sort(function (a, b) { return a.title.localeCompare(b.title, undefined, { numeric: true }); });
+}
+function renderFiles(app) {
+  app.appendChild(navbar(t('allFiles'),
+    h('button', { style: 'font-size:26px;line-height:1', onclick: addFileMenu }, ['+']),
+    null,
+    h('button', { onclick: function () { view.editMode = !view.editMode; render(); } },
+      [view.editMode ? t('done') : t('edit')])));
+  var searchInput = h('input', { type: 'search', placeholder: '⌕ ' + t('search'), value: view.search });
+  searchInput.addEventListener('input', function () {
+    view.search = searchInput.value;
+    var old = document.getElementById('file-list');
+    if (old) { var fresh = fileListEl(); old.replaceWith(fresh); }
+  });
+  app.appendChild(h('div', { 'class': 'searchwrap' }, [searchInput]));
+  app.appendChild(fileListEl());
+}
+function fileListEl() {
+  var wrap = h('div', { 'class': 'file-list', id: 'file-list' });
+  var files = sortedFiles();
+  if (!files.length) {
+    wrap.appendChild(h('div', { 'class': 'empty' }, [
+      h('span', { 'class': 'big', text: '▤' }), t('noFiles'),
+      h('div', { text: t('noFilesHint') })]));
+    return wrap;
+  }
+  files.forEach(function (f) {
+    var kids = [];
+    if (view.editMode) {
+      kids.push(h('button', { 'class': 'minus', text: '−', onclick: function (e) {
+        e.stopPropagation(); confirmDeleteFile(f);
+      }}));
+    }
+    kids.push(h('div', { 'class': 'grow' }, [
+      h('div', { 'class': 'ftitle', text: f.title }),
+      h('div', { 'class': 'fsub', text: firstLine(f) })
+    ]));
+    if (!view.editMode) {
+      kids.push(h('button', { 'class': 'info', text: 'i', onclick: function (e) {
+        e.stopPropagation(); fileMenu(f);
+      }}));
+      kids.push(h('span', { 'class': 'chev', text: '›' }));
+    }
+    wrap.appendChild(h('div', { 'class': 'file-row', 'data-title': f.title,
+      onclick: function () { view.fileId = f.id; render(); } }, kids));
+  });
+  /* A–Y index like the original */
+  var index = h('div', { 'class': 'alpha-index' });
+  index.appendChild(h('span', { text: '⌕' }));
+  'ABCDEFGHIJKLMNOPQRSTUVWXY'.split('').forEach(function (letter) {
+    index.appendChild(h('button', { text: letter, onclick: function () {
+      var rows = wrap.querySelectorAll('.file-row');
+      for (var i = 0; i < rows.length; i++) {
+        var title = rows[i].getAttribute('data-title') || '';
+        var m = title.match(/[A-Za-z]/);
+        if (m && m[0].toUpperCase() >= letter) {
+          rows[i].scrollIntoView({ block: 'start' }); break;
+        }
+      }
+    }}));
+  });
+  wrap.appendChild(index);
+  return wrap;
+}
+function confirmDeleteFile(f) {
+  actionSheet(t('deleteFileQ') + '\n' + f.title, [
+    { label: t('delete'), danger: true, fn: function () {
+      state.files = state.files.filter(function (x) { return x.id !== f.id; });
+      state.playlist = state.playlist.filter(function (e) { return e.fileId !== f.id; });
+      save(); render();
+    }}]);
+}
+function addToPlaylist(f) {
+  state.playlist.push({ id: Core.uid(), fileId: f.id });
+  save(); toast(t('addedToPlaylist') + ': ' + f.title);
+}
+function fileMenu(f) {
+  var actions = [
+    { label: t('addToPlaylist'), fn: function () { addToPlaylist(f); } },
+    { label: t('rename'), fn: function () {
+      var name = prompt(t('rename'), f.title);
+      if (name && name.trim()) { f.title = name.trim(); save(); render(); }
+    }},
+    { label: t('duplicate'), fn: function () {
+      var copy = JSON.parse(JSON.stringify(f));
+      copy.id = Core.uid(); copy.title = f.title + ' copy';
+      state.files.push(copy); save(); render();
+    }}
+  ];
+  if (f.type === 'text') {
+    actions.push({ label: t('exportTxt'), fn: function () {
+      download(new Blob([f.body || ''], { type: 'text/plain;charset=utf-8' }),
+        Core.safeFilename(f.title) + '.txt');
+    }});
+  }
+  actions.push({ label: t('delete'), danger: true, fn: function () { confirmDeleteFile(f); } });
+  actionSheet(f.title, actions);
+}
+function addFileMenu() {
+  actionSheet(t('allFiles'), [
+    { label: t('newTextFile'), fn: function () { textEditor(null); } },
+    { label: t('importTxt'), fn: function () {
+      pickFile('.txt,text/plain', true, function (files) {
+        Promise.all(files.map(function (file) {
+          return file.text().then(function (txt) {
+            return { id: Core.uid(), type: 'text',
+                     title: file.name.replace(/\.txt$/i, ''), body: txt };
+          });
+        })).then(function (items) {
+          state.files.push.apply(state.files, items); save(); render(); toast(t('imported'));
+        }).catch(function () { toast(t('fileError')); });
+      });
+    }},
+    { label: t('importPhoto'), fn: function () {
+      pickFile('image/*', true, function (files) {
+        Promise.all(files.map(function (file) {
+          return imageFileToDataURL(file).then(function (url) {
+            return { id: Core.uid(), type: 'image',
+                     title: file.name.replace(/\.[^.]+$/, ''), dataUrl: url };
+          });
+        })).then(function (items) {
+          state.files.push.apply(state.files, items); save(); render(); toast(t('imported'));
+        });
+      });
+    }},
+    { label: t('importPptx'), fn: importPptx },
+    { label: t('blankSlide'), fn: function () {
+      state.files.push({ id: Core.uid(), type: 'blank', title: t('blankSlide') });
+      save(); render(); } },
+    { label: t('blackSlide'), fn: function () {
+      state.files.push({ id: Core.uid(), type: 'black', title: t('blackSlide') });
+      save(); render(); } }
+  ]);
+}
+
+/* ---------------- file view (txt viewer like original) ---------------- */
+function renderFileView(app, f) {
+  var title = f.type === 'text' ? f.title + '.txt' : f.title;
+  app.appendChild(navbar(title,
+    h('button', { onclick: function () { view.fileId = null; render(); } },
+      ['‹ ' + t('allFiles')]),
+    null,
+    h('button', { html: ICONS.share, onclick: function () { fileMenu(f); } })));
+  if (f.type === 'text') {
+    app.appendChild(h('div', { 'class': 'txt-view', text: f.body || '' }));
+    app.appendChild(h('div', { style: 'padding:0 16px 20px;background:#fff;display:flex;gap:10px' }, [
+      h('button', { 'class': 'wide-btn', style: 'flex:1;background:#f7f7f7;border:1px solid #c9c9c9;border-radius:6px;padding:12px',
+        onclick: function () { addToPlaylist(f); } }, [t('addToPlaylist')]),
+      h('button', { style: 'flex:1;background:#f7f7f7;border:1px solid #c9c9c9;border-radius:6px;padding:12px',
+        onclick: function () { textEditor(f); } }, [t('edit')])
+    ]));
+  } else {
+    var slides = Core.buildSlides([f], state.settings);
+    var grid = h('div', { 'class': 'slide-grid' });
+    slides.forEach(function (slide) {
+      grid.appendChild(h('div', { 'class': 'slide-card' }, [
+        h('div', { 'class': 'slide-thumb' }, [slideFace(slide, state.settings)])]));
+    });
+    app.appendChild(grid);
+    app.appendChild(h('div', { style: 'padding:0 16px 20px' }, [
+      h('button', { style: 'width:100%;background:#fff;border:1px solid #c9c9c9;border-radius:6px;padding:12px',
+        onclick: function () { addToPlaylist(f); } }, [t('addToPlaylist')])
+    ]));
+  }
+}
+function textEditor(f) {
+  var draft = f ? { title: f.title, body: f.body || '' } : { title: '', body: '' };
+  var titleInput = h('input', { type: 'text', value: draft.title, placeholder: t('title') });
+  var bodyInput = h('textarea', { placeholder: t('text') });
+  bodyInput.value = draft.body;
+  openSheet(h('div', {}, [
+    navbar(t('newTextFile'),
+      h('button', { onclick: closeSheet }, [t('cancel')]),
+      null,
+      h('button', { 'class': 'strong', onclick: function () {
+        var title = titleInput.value.trim() ||
+          (bodyInput.value.split('\n').filter(Boolean)[0] || 'Untitled').slice(0, 60);
+        if (f) { f.title = title; f.body = bodyInput.value; }
+        else state.files.push({ id: Core.uid(), type: 'text', title: title, body: bodyInput.value });
+        save(); closeSheet(); render(); toast(t('saved'));
+      } }, [t('save')])),
+    h('div', { 'class': 'cells', style: 'margin-top:20px' }, [
+      h('div', { 'class': 'cell' }, [titleInput]),
+      h('div', { 'class': 'cell' }, [bodyInput])
+    ])
+  ]));
+}
+
+/* ---------------- Bible tab (original form layout) ---------------- */
+var BOOK_ZH = {
+'zh-Hant':['創世記','出埃及記','利未記','民數記','申命記','約書亞記','士師記','路得記','撒母耳記上','撒母耳記下','列王紀上','列王紀下','歷代志上','歷代志下','以斯拉記','尼希米記','以斯帖記','約伯記','詩篇','箴言','傳道書','雅歌','以賽亞書','耶利米書','耶利米哀歌','以西結書','但以理書','何西阿書','約珥書','阿摩司書','俄巴底亞書','約拿書','彌迦書','那鴻書','哈巴谷書','西番雅書','哈該書','撒迦利亞書','瑪拉基書','馬太福音','馬可福音','路加福音','約翰福音','使徒行傳','羅馬書','哥林多前書','哥林多後書','加拉太書','以弗所書','腓立比書','歌羅西書','帖撒羅尼迦前書','帖撒羅尼迦後書','提摩太前書','提摩太後書','提多書','腓利門書','希伯來書','雅各書','彼得前書','彼得後書','約翰一書','約翰二書','約翰三書','猶大書','啟示錄'],
+'zh-Hans':['创世记','出埃及记','利未记','民数记','申命记','约书亚记','士师记','路得记','撒母耳记上','撒母耳记下','列王纪上','列王纪下','历代志上','历代志下','以斯拉记','尼希米记','以斯帖记','约伯记','诗篇','箴言','传道书','雅歌','以赛亚书','耶利米书','耶利米哀歌','以西结书','但以理书','何西阿书','约珥书','阿摩司书','俄巴底亚书','约拿书','弥迦书','那鸿书','哈巴谷书','西番雅书','哈该书','撒迦利亚书','玛拉基书','马太福音','马可福音','路加福音','约翰福音','使徒行传','罗马书','哥林多前书','哥林多后书','加拉太书','以弗所书','腓立比书','歌罗西书','帖撒罗尼迦前书','帖撒罗尼迦后书','提摩太前书','提摩太后书','提多书','腓利门书','希伯来书','雅各书','彼得前书','彼得后书','约翰一书','约翰二书','约翰三书','犹大书','启示录']};
+function bookName(code) {
+  var books = window.BIBLE_INDEX.books;
+  for (var i = 0; i < books.length; i++) {
+    if (books[i].code === code) {
+      return (BOOK_ZH[lang] && BOOK_ZH[lang][i]) || books[i].name;
+    }
+  }
+  return code;
+}
+var bibleCache = {}, bibleWaiters = {};
+window.__BIBLE_BOOK__ = function (tr, code, data) {
+  bibleCache[tr + '/' + code] = data;
+  (bibleWaiters[tr + '/' + code] || []).forEach(function (fn) { fn(data); });
+  delete bibleWaiters[tr + '/' + code];
+};
+function loadBook(tr, code) {
+  var key = tr + '/' + code;
+  if (bibleCache[key]) return Promise.resolve(bibleCache[key]);
+  return new Promise(function (resolve, reject) {
+    (bibleWaiters[key] = bibleWaiters[key] || []).push(resolve);
+    var s = document.createElement('script');
+    s.src = 'bible/' + tr + '/' + code + '.js';
+    s.onerror = function () { reject(new Error('bible')); };
+    document.head.appendChild(s);
+  });
+}
+function bibleCounts() {
+  return window.BIBLE_INDEX.translations[state.bible.translation]
+    .verseCounts[state.bible.book] || [];
+}
+function clampBible() {
+  var b = state.bible, counts = bibleCounts();
+  b.startCh = Math.min(Math.max(1, b.startCh), counts.length || 1);
+  b.endCh = Math.min(Math.max(b.startCh, b.endCh), counts.length || 1);
+  b.startV = Math.min(Math.max(1, b.startV), counts[b.startCh - 1] || 1);
+  b.endV = Math.min(Math.max(1, b.endV), counts[b.endCh - 1] || 1);
+  if (b.endCh === b.startCh && b.endV < b.startV) b.endV = b.startV;
+}
+function collectBibleVerses(data) {
+  var b = state.bible, verses = [];
+  for (var ch = b.startCh; ch <= b.endCh; ch++) {
+    var from = ch === b.startCh ? b.startV : 1;
+    var to = ch === b.endCh ? b.endV : (data[ch - 1] || []).length;
+    for (var v = from; v <= to; v++) {
+      verses.push({ n: v, ch: ch,
+        text: (data[ch - 1] && data[ch - 1][v - 1]) || t('verseMissing'),
+        ref: bookName(b.book) + ' ' + ch + ':' + v });
+    }
+  }
+  return verses;
+}
+function bibleRefLabel() {
+  var b = state.bible;
+  var s = bookName(b.book) + ' ' + b.startCh + ':' + b.startV;
+  if (b.endCh !== b.startCh || b.endV !== b.startV) {
+    s += '-' + (b.endCh !== b.startCh ? b.endCh + ':' : '') + b.endV;
+  }
+  return s;
+}
+function pickSelect(options, current, fn, aria) {
+  var sel = h('select', { 'aria-label': aria || '' });
+  options.forEach(function (o) {
+    var opt = h('option', { value: String(o[0]), text: o[1] });
+    if (String(o[0]) === String(current)) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', function () { fn(sel.value); });
+  return h('div', { 'class': 'pick' }, [sel]);
+}
+function numOptions(max) {
+  var out = [];
+  for (var i = 1; i <= max; i++) out.push([i, String(i)]);
+  return out;
+}
+function formRow(label, controls) {
+  return h('div', { 'class': 'form-row' }, [
+    h('div', { 'class': 'flabel', text: label }),
+    h('div', { 'class': 'fcontrol' }, controls)
+  ]);
+}
+function renderBible(app) {
+  clampBible();
+  var b = state.bible, counts = bibleCounts();
+  app.appendChild(navbar(t('bible'),
+    h('button', { style: 'font-size:26px;line-height:1', onclick: addBibleToPlaylist }, ['+']),
+    null, null));
+  var preview = h('div', { 'class': 'bible-preview', text: t('loading') });
+  loadBook(b.translation, b.book).then(function (data) {
+    preview.textContent = collectBibleVerses(data)
+      .map(function (v) { return v.text; }).join(' ');
+  }).catch(function () { preview.textContent = t('fileError'); });
+  function upd(fn) { return function (v) { fn(v); clampBible(); save(); render(); }; }
+  var col = h('div', { 'class': 'form-col' }, [
+    formRow(t('book'), [pickSelect(
+      window.BIBLE_INDEX.books.map(function (bk) { return [bk.code, bookName(bk.code)]; }),
+      b.book, upd(function (v) { b.book = v; b.startCh = b.endCh = 1; b.startV = b.endV = 1; }), t('book'))]),
+    formRow(t('startVerse'), [
+      pickSelect(numOptions(counts.length), b.startCh,
+        upd(function (v) { b.startCh = parseInt(v, 10); if (b.endCh < b.startCh) b.endCh = b.startCh; }), t('startVerse')),
+      pickSelect(numOptions(counts[b.startCh - 1] || 1), b.startV,
+        upd(function (v) { b.startV = parseInt(v, 10); }), t('startVerse'))
+    ]),
+    formRow(t('endVerse'), [
+      pickSelect(numOptions(counts.length), b.endCh,
+        upd(function (v) { b.endCh = parseInt(v, 10); }), t('endVerse')),
+      pickSelect(numOptions(counts[b.endCh - 1] || 1), b.endV,
+        upd(function (v) { b.endV = parseInt(v, 10); }), t('endVerse'))
+    ]),
+    h('div', { 'class': 'form-row' }, [
+      h('div', { 'class': 'flabel' }),
+      h('div', { 'class': 'fcontrol' }, [preview])
+    ]),
+    formRow(t('translation'), [pickSelect(
+      [['ASV', 'ASV - American Standard Version'],
+       ['KJV', 'KJV - King James Version'],
+       ['WEB', 'WEB - World English Bible']],
+      b.translation, upd(function (v) { b.translation = v; }), t('translation'))]),
+    h('div', { 'class': 'form-row' }, [
+      h('div', { 'class': 'flabel' }),
+      h('div', { 'class': 'fcontrol' }, [
+        h('button', { style: 'background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:13px;font-size:17px',
+          onclick: addBibleToPlaylist }, ['+ ' + t('addToPlaylist')])
+      ])
+    ])
+  ]);
+  app.appendChild(col);
+}
+function addBibleToPlaylist() {
+  var b = state.bible;
+  loadBook(b.translation, b.book).then(function (data) {
+    var f = { id: Core.uid(), type: 'bible', title: bibleRefLabel(),
+      translation: b.translation, book: b.book, bookName: bookName(b.book),
+      chapter: b.startCh, from: b.startV, to: b.endV,
+      verses: collectBibleVerses(data) };
+    state.files.push(f);
+    state.playlist.push({ id: Core.uid(), fileId: f.id });
+    save(); toast(t('addedToPlaylist') + ': ' + f.title);
+  }).catch(function () { toast(t('fileError')); });
+}
+
+/* ---------------- Settings tab (original form layout) ---------------- */
+function swatch(color, fn, aria) {
+  var input = h('input', { type: 'color', value: color, 'aria-label': aria || '' });
+  input.addEventListener('input', function () { fn(input.value); });
+  input.addEventListener('change', function () { save(); render(); });
+  return h('div', { 'class': 'swatch', style: 'background:' + color }, [input]);
+}
+function languageSeg() {
+  return seg([['zh-Hant', '繁體中文'], ['zh-Hans', '简体中文'], ['en', 'English']],
+    lang, function (v) {
+      lang = v; localStorage.setItem('presenter-lang', v); render();
+    }, 'small');
+}
+function renderSettings(app) {
+  var s = state.settings;
+  app.appendChild(navbar(t('settings'), null, null, null));
+  function upd(fn) { return function (v) { fn(v); save(); render(); }; }
+  var preview = h('div', { 'class': 'settings-preview' }, [
+    slideFace({ kind: 'text', footer: '', lines: [
+      'Amazing Grace! How sweet the sound',
+      'That saved a wretch like me!',
+      'I once was lost, but now am found',
+      'Was blind, but now I see.'] }, s)]);
+  var sizeOptions = [];
+  for (var sz = 24; sz <= 72; sz += 4) sizeOptions.push([sz, 'Size: ' + sz]);
+  var rows = [
+    formRow(t('text'), [
+      pickSelect([['Helvetica', 'Helvetica'], ['Arial', 'Arial'],
+                  ['Georgia', 'Georgia'], ['Times New Roman', 'Times']],
+        s.font, upd(function (v) { s.font = v; }), t('text')),
+      pickSelect(sizeOptions, s.size,
+        upd(function (v) { s.size = parseInt(v, 10); }), t('text')),
+      swatch(s.textColor, function (v) { s.textColor = v; }, t('text'))
+    ]),
+    formRow(t('textAlign'), [seg(
+      [['left', t('left')], ['center', t('center')], ['right', t('right')]],
+      s.align, upd(function (v) { s.align = v; }))]),
+    formRow(t('linesSlide'), [seg(
+      [[0, t('all')], [1, '1'], [2, '2'], [3, '3'], [4, '4'],
+       [5, '5'], [6, '6'], [7, '7'], [8, '8']],
+      s.linesPerSlide, upd(function (v) { s.linesPerSlide = v; }), 'small')]),
+    formRow(t('showTitle'), [seg(
+      [['never', t('never')], ['first', t('firstSlide')], ['always', t('always')]],
+      s.showTitle, upd(function (v) { s.showTitle = v; }))]),
+    formRow(t('versesSlide'), [seg(
+      [[1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6']],
+      s.versesPerSlide, upd(function (v) { s.versesPerSlide = v; }), 'small')]),
+    formRow(t('background'), [seg(
+      [['color', t('color')], ['fade', t('fade')], ['photos', t('photos')]],
+      s.bgType, upd(function (v) { s.bgType = v; }))])
+  ];
+  if (s.bgType === 'color' || s.bgType === 'fade') {
+    rows.push(formRow(t('bgColor'), [
+      swatch(s.bgColor, function (v) { s.bgColor = v; }, t('bgColor')),
+      s.bgType === 'fade' ? swatch(s.bgColor2, function (v) { s.bgColor2 = v; }, t('fadeTo')) : null
+    ].filter(Boolean)));
+  }
+  if (s.bgType === 'photos') {
+    rows.push(formRow(t('photos'), [
+      h('button', { style: 'background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:12px',
+        onclick: function () {
+          pickFile('image/*', false, function (files) {
+            imageFileToDataURL(files[0]).then(function (url) {
+              s.bgImage = url; save(); render();
+            });
+          });
+        } }, [t('choosePhoto')])
+    ]));
+  }
+  rows.push(formRow(t('textShadow'), [
+    swatch(s.shadowColor, function (v) { s.shadowColor = v; }, t('textShadow')),
+    seg([[0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5']],
+      s.shadow, upd(function (v) { s.shadow = v; }), 'small')
+  ]));
+  rows.push(h('div', { 'class': 'form-row' }, [
+    h('div', { 'class': 'flabel' }),
+    h('div', { 'class': 'fcontrol' }, [preview])
+  ]));
+  rows.push(formRow(t('outputRatio'), [seg(
+    [['screen', t('followScreen')], ['16:9', '16:9'], ['4:3', '4:3']],
+    s.ratio, upd(function (v) { s.ratio = v; }))]));
+  rows.push(formRow(t('safeMargin'), [seg(
+    [[1, 'On'], [0, 'Off']], s.safeMargin ? 1 : 0,
+    upd(function (v) { s.safeMargin = !!v; }))]));
+  rows.push(formRow('Language 語言', [languageSeg()]));
+  app.appendChild(h('div', { 'class': 'form-col' }, rows));
+}
+
+/* ---------------- More tab (neutral about page) ---------------- */
+function renderMore(app) {
+  app.appendChild(navbar(t('more'), null, null, null));
+  var col = h('div', { 'class': 'more-col' }, [
+    h('div', { 'class': 'appname', text: 'Presenter' }),
+    h('div', { 'class': 'ver', text: t('version') + ' ' + VERSION }),
+    h('button', { 'class': 'wide-btn', onclick: function () {
+      actionSheet(t('help'), []);
+      openSheet(h('div', { style: 'padding:22px;white-space:pre-wrap;line-height:1.65' },
+        [h('h3', { text: t('help') }), t('helpBody'),
+         h('div', { style: 'text-align:center;margin-top:18px' }, [
+           h('button', { onclick: closeSheet }, [t('done')])])]));
+    } }, [t('help')]),
+    h('button', { 'class': 'wide-btn', onclick: exportImages }, [t('exportImages')]),
+    h('button', { 'class': 'wide-btn', onclick: function () {
+      download(new Blob([JSON.stringify({ app: 'presenter-replica', version: VERSION,
+        exported: new Date().toISOString(), state: state }, null, 1)],
+        { type: 'application/json' }), 'presenter-backup.json');
+    } }, [t('exportBackup')]),
+    h('button', { 'class': 'wide-btn', onclick: function () {
+      pickFile('.json,application/json', false, function (files) {
+        files[0].text().then(function (txt) {
+          var data = JSON.parse(txt);
+          var s = data.state || data;
+          if (!s || !Array.isArray(s.files)) throw new Error('bad');
+          state.files = s.files; state.playlist = s.playlist || [];
+          state.settings = Object.assign(Core.defaultSettings(), s.settings);
+          if (s.bible) state.bible = s.bible;
+          save(); render(); toast(t('imported'));
+        }).catch(function () { toast(t('fileError')); });
+      });
+    } }, [t('importBackup')]),
+    h('div', { style: 'margin:20px 0 6px;text-align:left;color:#333', text: 'Language 語言' }),
+    languageSeg(),
+    h('div', { 'class': 'note', text: t('moreNote') + '\n\n' + t('exportImagesHint') })
+  ]);
+  app.appendChild(col);
+}
+
+/* ---------------- presentation mode ---------------- */
+function startPresent(startIdx) {
+  var slides = playlistSlides();
+  if (!slides.length) return;
+  var idx = Math.max(0, Math.min(startIdx || 0, slides.length - 1));
+  var blackout = view.blackout;
+  var root = document.getElementById('present-root');
+  var stage = h('div', { 'class': 'stage' });
+  var counter = h('div', { 'class': 'counter' });
+  var present = h('div', { 'class': 'present' }, [stage,
+    h('div', { 'class': 'hud' }, [
+      h('button', { text: '◀', 'aria-label': 'Previous', onclick: function (e) { e.stopPropagation(); go(idx - 1); } }),
+      h('button', { text: t('black'), onclick: function (e) { e.stopPropagation(); blackout = !blackout; draw(); } }),
+      counter,
+      h('button', { text: '▶', 'aria-label': 'Next', onclick: function (e) { e.stopPropagation(); go(idx + 1); } }),
+      h('button', { text: t('exit'), onclick: function (e) { e.stopPropagation(); exit(); } })
+    ])]);
+  root.innerHTML = '';
+  root.appendChild(present);
+  if (present.requestFullscreen) present.requestFullscreen().catch(function () {});
+  var hudTimer = null;
+  function showHud() {
+    present.classList.add('show-hud');
+    clearTimeout(hudTimer);
+    hudTimer = setTimeout(function () { present.classList.remove('show-hud'); }, 3000);
+  }
+  function layout() {
+    var s = state.settings, W = window.innerWidth, H = window.innerHeight;
+    var w = W, hgt = H;
+    if (s.ratio !== 'screen') {
+      var r = s.ratio === '4:3' ? 4 / 3 : 16 / 9;
+      if (W / H > r) { hgt = H; w = H * r; } else { w = W; hgt = W / r; }
+    }
+    stage.style.width = w + 'px'; stage.style.height = hgt + 'px';
+    stage.style.left = ((W - w) / 2) + 'px'; stage.style.top = ((H - hgt) / 2) + 'px';
+    stage.style.right = 'auto'; stage.style.bottom = 'auto';
+    if (s.safeMargin) stage.style.padding = '2.5% 3.5%';
+    else stage.style.padding = '0';
+    stage.style.boxSizing = 'border-box';
+  }
+  function draw() {
+    layout();
+    stage.innerHTML = '';
+    var face = slideFace(blackout ? { kind: 'black' } : slides[idx], state.settings);
+    face.style.position = 'relative'; face.style.width = '100%'; face.style.height = '100%';
+    stage.appendChild(face);
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    requestAnimationFrame(function () { fitSlideText(face, state.settings); });
+  }
+  function go(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    view.selSlide = idx; draw(); showHud();
+  }
+  function exit() {
+    document.removeEventListener('keydown', onKey);
+    window.removeEventListener('resize', draw);
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    root.innerHTML = '';
+    view.blackout = blackout;
+    render();
+  }
+  function onKey(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') go(idx + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(idx - 1);
+    else if (e.key === 'b' || e.key === 'B') { blackout = !blackout; draw(); }
+    else if (e.key === 'Escape') exit();
+  }
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('resize', draw);
+  var touchX = null;
+  present.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  present.addEventListener('touchend', function (e) {
+    if (touchX == null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  present.addEventListener('click', function (e) {
+    if (e.target.closest('.hud')) return;
+    var x = e.clientX / window.innerWidth;
+    if (x > 0.66) go(idx + 1);
+    else if (x < 0.33) go(idx - 1);
+    else showHud();
+  });
+  draw(); showHud();
+}
+
+/* ---------------- PowerPoint (.pptx) import, on-device ---------------- */
+function unzipEntries(buffer) {
+  var view8 = new Uint8Array(buffer);
+  var dv = new DataView(buffer);
+  var eocd = -1;
+  for (var i = view8.length - 22; i >= 0 && i > view8.length - 66000; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) return Promise.reject(new Error('zip'));
+  var count = dv.getUint16(eocd + 10, true);
+  var pos = dv.getUint32(eocd + 16, true);
+  var entries = {};
+  var jobs = [];
+  for (var n = 0; n < count; n++) {
+    if (dv.getUint32(pos, true) !== 0x02014b50) break;
+    var method = dv.getUint16(pos + 10, true);
+    var compSize = dv.getUint32(pos + 20, true);
+    var nameLen = dv.getUint16(pos + 28, true);
+    var extraLen = dv.getUint16(pos + 30, true);
+    var commentLen = dv.getUint16(pos + 32, true);
+    var localOff = dv.getUint32(pos + 42, true);
+    var name = new TextDecoder().decode(view8.slice(pos + 46, pos + 46 + nameLen));
+    pos += 46 + nameLen + extraLen + commentLen;
+    (function (name, method, compSize, localOff) {
+      jobs.push(function () {
+        var lnLen = dv.getUint16(localOff + 26, true);
+        var leLen = dv.getUint16(localOff + 28, true);
+        var start = localOff + 30 + lnLen + leLen;
+        var comp = view8.slice(start, start + compSize);
+        if (method === 0) { entries[name] = comp; return Promise.resolve(); }
+        if (method !== 8 || typeof DecompressionStream === 'undefined') {
+          return Promise.reject(new Error('zip-method'));
+        }
+        var stream = new Blob([comp]).stream()
+          .pipeThrough(new DecompressionStream('deflate-raw'));
+        return new Response(stream).arrayBuffer().then(function (buf) {
+          entries[name] = new Uint8Array(buf);
+        });
+      });
+    })(name, method, compSize, localOff);
+  }
+  return jobs.reduce(function (p, job) { return p.then(job); }, Promise.resolve())
+    .then(function () { return entries; });
+}
+function importPptx() {
+  pickFile('.pptx,.ppt', false, function (files) {
+    var file = files[0];
+    if (/\.ppt$/i.test(file.name)) { toast(t('pptOld')); return; }
+    file.arrayBuffer().then(unzipEntries).then(function (entries) {
+      var slideNames = Object.keys(entries)
+        .filter(function (n) { return /^ppt\/slides\/slide\d+\.xml$/.test(n); })
+        .sort(function (a, b) {
+          return parseInt(a.match(/(\d+)\.xml/)[1], 10) - parseInt(b.match(/(\d+)\.xml/)[1], 10);
+        });
+      if (!slideNames.length) throw new Error('no slides');
+      var parser = new DOMParser();
+      var slides = slideNames.map(function (name) {
+        var xml = parser.parseFromString(new TextDecoder().decode(entries[name]), 'text/xml');
+        var texts = [];
+        xml.querySelectorAll('p').forEach(function (p) { /* a:p paragraphs */
+          var line = Array.prototype.map.call(p.querySelectorAll('t'),
+            function (tn) { return tn.textContent; }).join('');
+          if (line.trim()) texts.push(line.trim());
+        });
+        var image = null;
+        var relName = name.replace('ppt/slides/', 'ppt/slides/_rels/') + '.rels';
+        if (entries[relName]) {
+          var rels = parser.parseFromString(
+            new TextDecoder().decode(entries[relName]), 'text/xml');
+          var relList = rels.querySelectorAll('Relationship');
+          for (var i = 0; i < relList.length; i++) {
+            var target = relList[i].getAttribute('Target') || '';
+            if (/media\//.test(target)) {
+              var mediaPath = 'ppt/' + target.replace(/^\.\.\//, '');
+              var bytes = entries[mediaPath];
+              if (bytes) {
+                var ext = mediaPath.split('.').pop().toLowerCase();
+                var mime = ext === 'png' ? 'image/png' : ext === 'gif' ? 'image/gif' : 'image/jpeg';
+                var bin = '';
+                for (var j = 0; j < bytes.length; j += 8192) {
+                  bin += String.fromCharCode.apply(null, bytes.slice(j, j + 8192));
+                }
+                image = 'data:' + mime + ';base64,' + btoa(bin);
+                break;
+              }
+            }
+          }
+        }
+        return { texts: texts, image: image };
+      });
+      state.files.push({ id: Core.uid(), type: 'pptx',
+        title: file.name.replace(/\.pptx$/i, ''), slides: slides });
+      save(); render(); toast(t('pptxWarn'));
+    }).catch(function () { toast(t('fileError')); });
+  });
+}
+
+/* ---------------- export slides as PNG images ---------------- */
+function renderSlideCanvas(slide, W, H) {
+  var s = state.settings;
+  var c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  var ctx = c.getContext('2d');
+  function drawText() {
+    var lines = slide.lines || [];
+    if (!lines.length && !slide.footer) return Promise.resolve();
+    var size = s.size * (H / 768);
+    ctx.textAlign = s.align;
+    var x = s.align === 'left' ? W * 0.06 : s.align === 'right' ? W * 0.94 : W / 2;
+    function fits(sz) {
+      ctx.font = '600 ' + sz + 'px ' + s.font + ',Helvetica,Arial,sans-serif';
+      return lines.every(function (l) { return ctx.measureText(l).width <= W * 0.9; }) &&
+        lines.length * sz * 1.35 <= H * 0.86;
+    }
+    while (!fits(size) && size > 12) size *= 0.95;
+    ctx.font = '600 ' + size + 'px ' + s.font + ',Helvetica,Arial,sans-serif';
+    ctx.fillStyle = s.textColor;
+    if (s.shadow > 0) {
+      ctx.shadowColor = s.shadowColor;
+      ctx.shadowBlur = s.shadow * 3; ctx.shadowOffsetX = s.shadow; ctx.shadowOffsetY = s.shadow;
+    }
+    var totalH = lines.length * size * 1.35;
+    var y = (H - totalH) / 2 + size;
+    lines.forEach(function (l) { ctx.fillText(l, x, y); y += size * 1.35; });
+    ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+    if (slide.footer) {
+      ctx.font = Math.max(20, size * 0.45) + 'px ' + s.font + ',Helvetica,Arial,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(slide.footer, W / 2, H * 0.95);
+    }
+    return Promise.resolve();
+  }
+  function drawImageCover(url, cover) {
+    return new Promise(function (res) {
+      var img = new Image();
+      img.onload = function () {
+        var scale = cover ? Math.max(W / img.width, H / img.height)
+                          : Math.min(W / img.width, H / img.height);
+        var w = img.width * scale, hgt = img.height * scale;
+        ctx.drawImage(img, (W - w) / 2, (H - hgt) / 2, w, hgt);
+        res();
+      };
+      img.onerror = function () { res(); };
+      img.src = url;
+    });
+  }
+  var chain = Promise.resolve();
+  if (slide.kind === 'black') { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  else if (slide.kind === 'image' && slide.image) {
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    chain = drawImageCover(slide.image, false);
+  } else {
+    if (s.bgType === 'fade') {
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, s.bgColor); g.addColorStop(1, s.bgColor2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    } else if (s.bgType === 'photos' && s.bgImage) {
+      chain = drawImageCover(s.bgImage, true);
+    } else {
+      ctx.fillStyle = s.bgColor; ctx.fillRect(0, 0, W, H);
+    }
+    if (slide.image) chain = chain.then(function () { return drawImageCover(slide.image, false); });
+    chain = chain.then(drawText);
+  }
+  return chain.then(function () { return c; });
+}
+function exportImages() {
+  var slides = playlistSlides();
+  if (!slides.length) { toast(t('emptyPlaylist')); return; }
+  var W = state.settings.ratio === '4:3' ? 1600 : 1920;
+  var H = state.settings.ratio === '4:3' ? 1200 : 1080;
+  var files = [];
+  var chain = Promise.resolve();
+  slides.forEach(function (slide, i) {
+    chain = chain.then(function () {
+      return renderSlideCanvas(slide, W, H).then(function (canvas) {
+        return new Promise(function (res) {
+          canvas.toBlob(function (blob) {
+            blob.arrayBuffer().then(function (buf) {
+              files.push({ name: 'slide-' + String(i + 1).padStart(3, '0') + '.png',
+                           data: new Uint8Array(buf) });
+              res();
+            });
+          }, 'image/png');
+        });
+      });
+    });
+  });
+  chain.then(function () {
+    download(new Blob([Core.zipStore(files)], { type: 'application/zip' }),
+      'playlist-slides.zip');
+    toast(t('exportImagesHint'));
+  });
+}
+
+window.__presenterTest = { unzipEntries: unzipEntries };
+
+/* ---------------- demo seed (screenshots / first try) ---------------- */
+function seedDemo() {
+  if (state.files.length) return;
+  var amazing = { id: Core.uid(), type: 'text', title: 'Amazing Grace',
+    body: 'Amazing Grace! How sweet the sound\nThat saved a wretch like me!\nI once was lost, but now am found\nWas blind, but now I see.\n\n\'Twas Grace that taught my heart to fear\nAnd Grace, my fears relieved\nHow precious did that Grace appear\nThe hour I first believed' };
+  var psalm = { id: Core.uid(), type: 'text', title: 'Psalm 23 (WEB)',
+    body: 'Yahweh is my shepherd;\nI shall lack nothing.\nHe makes me lie down in green pastures.\nHe leads me beside still waters.\n\nHe restores my soul.\nHe guides me in the paths of righteousness\nfor his name\'s sake.' };
+  state.files = [amazing, psalm];
+  state.playlist = [{ id: Core.uid(), fileId: amazing.id },
+                    { id: Core.uid(), fileId: psalm.id }];
+  save();
+}
+
+/* ---------------- init ---------------- */
+load().then(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.get('demo') === '1') seedDemo();
+  if (params.get('lang')) {
+    lang = params.get('lang');
+    localStorage.setItem('presenter-lang', lang);
+  }
+  if (params.get('tab')) view.tab = params.get('tab');
+  if (params.get('file') === '1' && state.files.length) view.fileId = state.files[0].id;
+  if (params.get('edit') === '1') view.editMode = true;
+  render();
+  if (params.get('present') === '1') startPresent(0);
+});
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  navigator.serviceWorker.register('sw.js').catch(function () {});
+}
+})();
