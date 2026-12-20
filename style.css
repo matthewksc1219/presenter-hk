@@ -146,6 +146,9 @@ main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:0 0 32px}
   background:rgba(255,255,255,.16);border-radius:8px}
 .present .hud .counter{flex:1;text-align:center;font-size:14px;opacity:.9}
 .present .blackout{position:absolute;inset:0;background:#000;z-index:5}
+.present .mini-counter{position:absolute;right:10px;bottom:8px;color:rgba(255,255,255,.55);
+  font-size:11px;opacity:0;transition:opacity .3s;pointer-events:none}
+.present .mini-counter.show{opacity:1}
 
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:200;
   background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:20px;

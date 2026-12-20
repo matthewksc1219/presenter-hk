@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 var Core = window.PresenterCore;
-var VERSION = '1.1.1';
+var VERSION = '1.1.2';
 
 var STR = {
 en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',more:'More',
@@ -29,7 +29,7 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  pptxWarn:'PowerPoint imported: text and pictures extracted slide by slide. Animations, SmartArt, charts and exact layout cannot be reproduced.',
  version:'Version',loading:'Loading…',verseMissing:'(verse not in this translation)',
  moreNote:'Simplified replica of the classic iPad presentation workflow: song lyrics (.txt), Bible verses (和合本繁體／简体、ASV / KJV / WEB), blank/black slides, colour/fade/photo backgrounds, photos and PowerPoint, presented full-screen over AirPlay or HDMI.\n\nBible texts are public domain (English courtesy of eBible.org; Chinese Union Version via CrossWire). No ads, no tracking; everything is stored only on this device. Use Export Backup and the Files app / AirDrop / iCloud Drive to move files — the modern equivalent of iTunes file sync.',
- helpBody:'1. AirPlay: swipe down from the top-right for Control Centre, tap Screen Mirroring, choose your Apple TV, then return here. (Choosing the Apple TV is done in iOS — a web app cannot pick it for you.)\n2. HDMI: connect an HDMI adapter/cable to the TV or projector; the iPad mirrors automatically.\n3. In Playlist, tap a slide in the filmstrip, then tap the screen icon (top left) to present full-screen. Tap right/left, swipe, or use arrow keys. The Black button blacks out the output. While presenting, the screen is kept awake where the browser supports it.\n\nLimits of a web app: mirroring shows the same picture on iPad and TV, so only in full-screen presentation does the TV show just the slide — the iPad cannot show separate controls while the TV shows only slides, unlike a native app. A web app also cannot change the projector resolution; if the picture does not fill the screen, adjust the TV/projector aspect setting, or change Output Ratio in Settings.',
+ helpBody:'1. AirPlay: swipe down from the top-right for Control Centre, tap Screen Mirroring, choose your Apple TV, then return here. (Choosing the Apple TV is done in iOS — a web app cannot pick it for you.)\n2. HDMI: connect an HDMI adapter/cable to the TV or projector; the iPad mirrors automatically.\n3. In Playlist, tap a slide in the filmstrip, then tap the screen icon (top left) to present full-screen. Tap right/left, swipe, or use arrow keys. The Black button blacks out the output. While presenting, the screen is kept awake where the browser supports it. Page turns show only a tiny page number briefly; long-press anywhere, or double-tap the centre, to show the full controls (previous / black / next / exit) for 1.5 seconds — tap Exit there to leave presentation mode (or press Esc on a keyboard).\n\nLimits of a web app: mirroring shows the same picture on iPad and TV, so only in full-screen presentation does the TV show just the slide — the iPad cannot show separate controls while the TV shows only slides, unlike a native app. A web app also cannot change the projector resolution; if the picture does not fill the screen, adjust the TV/projector aspect setting, or change Output Ratio in Settings.',
  exportImagesHint:'Saves each playlist slide as a PNG (zip). On iPad, unzip in Files, then save to Photos.'},
 'zh-Hant':{playlist:'播放清單',allFiles:'全部檔案',bible:'聖經',settings:'設定',more:'更多',
  edit:'編輯',done:'完成',search:'搜尋',black:'黑屏',cancel:'取消',save:'儲存',delete:'刪除',
@@ -53,7 +53,7 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  pptxWarn:'PowerPoint 已匯入：逐頁抽取文字同圖片。動畫、SmartArt、圖表同準確版面無法還原。',
  version:'版本',loading:'載入中…',verseMissing:'（此譯本冇呢節）',
  moreNote:'經典 iPad 投影流程嘅簡化複刻：歌詞（.txt）、聖經經文（和合本繁體／简体、ASV／KJV／WEB）、空白／黑屏頁、純色／漸變／相片背景、相片同 PowerPoint，全屏經 AirPlay 或 HDMI 投影。\n\n聖經文本為公版（英文由 eBible.org 提供；中文和合本經 CrossWire 提供）。冇廣告、冇追蹤；全部資料只存喺呢部裝置。用匯出備份加「檔案」App／AirDrop／iCloud Drive 搬檔案，即現代版 iTunes 檔案同步。',
- helpBody:'1. AirPlay：由右上角向下滑開控制中心，撳「螢幕鏡像輸出」，揀你嘅 Apple TV，再返嚟呢度。（揀 Apple TV 要喺 iOS 做，WebApp 唔可以代你揀。）\n2. HDMI：用 HDMI 轉接器／線接電視或投影機，iPad 會自動鏡像。\n3. 喺播放清單撳下方投影片，再撳左上螢幕圖示全屏播放。撳右／左、滑動或方向鍵轉頁；黑屏掣可即時黑屏。播放期間會盡量保持螢幕長亮，唔會中途熄屏（視乎瀏覽器支援）。\n\nWebApp 界線：鏡像模式 iPad 同電視顯示同一畫面，所以要全屏播放，電視先至只見投影片；唔可以好似原生 App 咁 iPad 顯示控制、電視只出投影片。WebApp 亦唔可以改投影機解像度；如畫面唔填滿，請調校電視／投影機比例，或喺設定改輸出比例。',
+ helpBody:'1. AirPlay：由右上角向下滑開控制中心，撳「螢幕鏡像輸出」，揀你嘅 Apple TV，再返嚟呢度。（揀 Apple TV 要喺 iOS 做，WebApp 唔可以代你揀。）\n2. HDMI：用 HDMI 轉接器／線接電視或投影機，iPad 會自動鏡像。\n3. 喺播放清單撳下方投影片，再撳左上螢幕圖示全屏播放。撳右／左、滑動或方向鍵轉頁；黑屏掣可即時黑屏。播放期間會盡量保持螢幕長亮，唔會中途熄屏（視乎瀏覽器支援）。轉頁只會極短暫顯示細小頁數，唔會彈完整控制列；長按畫面任何位置，或者雙撳畫面中央，先會顯示完整控制（上一頁／黑屏／下一頁／退出）1.5 秒——撳「退出」離開播放模式（有鍵盤亦可撳 Esc）。\n\nWebApp 界線：鏡像模式 iPad 同電視顯示同一畫面，所以要全屏播放，電視先至只見投影片；唔可以好似原生 App 咁 iPad 顯示控制、電視只出投影片。WebApp 亦唔可以改投影機解像度；如畫面唔填滿，請調校電視／投影機比例，或喺設定改輸出比例。',
  exportImagesHint:'將播放清單每頁存成 PNG（zip）。喺 iPad 用「檔案」解壓，再存入相簿。'},
 'zh-Hans':{playlist:'播放列表',allFiles:'全部文件',bible:'圣经',settings:'设置',more:'更多',
  edit:'编辑',done:'完成',search:'搜索',black:'黑屏',cancel:'取消',save:'保存',delete:'删除',
@@ -77,7 +77,7 @@ en:{playlist:'Playlist',allFiles:'All Files',bible:'Bible',settings:'Settings',m
  pptxWarn:'PowerPoint 已导入：逐页提取文字和图片。动画、SmartArt、图表和准确版面无法还原。',
  version:'版本',loading:'载入中…',verseMissing:'（此译本无此节）',
  moreNote:'经典 iPad 投影流程的简化复刻：歌词（.txt）、圣经经文（和合本繁体／简体、ASV／KJV／WEB）、空白／黑屏页、纯色／渐变／照片背景、照片和 PowerPoint，全屏经 AirPlay 或 HDMI 投影。\n\n圣经文本为公版（英文由 eBible.org 提供；中文和合本经 CrossWire 提供）。无广告、无追踪；全部资料只存于此设备。用导出备份加「文件」App／AirDrop／iCloud Drive 搬移文件，即现代版 iTunes 文件同步。',
- helpBody:'1. AirPlay：从右上角向下滑开控制中心，点「屏幕镜像」，选择你的 Apple TV，再回到这里。（选择 Apple TV 要在 iOS 做，WebApp 不能代你选。）\n2. HDMI：用 HDMI 适配器／线连接电视或投影机，iPad 会自动镜像。\n3. 在播放列表点下方幻灯片，再点左上屏幕图标全屏播放。点右／左、滑动或方向键翻页；黑屏按钮可即时黑屏。播放期间会尽量保持屏幕常亮，不会中途熄屏（视乎浏览器支持）。\n\nWebApp 界线：镜像模式 iPad 与电视显示同一画面，所以要全屏播放，电视才只见幻灯片；不能像原生 App 那样 iPad 显示控制、电视只出幻灯片。WebApp 也不能更改投影机分辨率；如画面未填满，请调整电视／投影机比例，或在设置更改输出比例。',
+ helpBody:'1. AirPlay：从右上角向下滑开控制中心，点「屏幕镜像」，选择你的 Apple TV，再回到这里。（选择 Apple TV 要在 iOS 做，WebApp 不能代你选。）\n2. HDMI：用 HDMI 适配器／线连接电视或投影机，iPad 会自动镜像。\n3. 在播放列表点下方幻灯片，再点左上屏幕图标全屏播放。点右／左、滑动或方向键翻页；黑屏按钮可即时黑屏。播放期间会尽量保持屏幕常亮，不会中途熄屏（视乎浏览器支持）。翻页只会极短暂显示细小页数，不会弹完整控制栏；长按画面任何位置，或者双击画面中央，才会显示完整控制（上一页／黑屏／下一页／退出）1.5 秒——点「退出」离开播放模式（有键盘也可按 Esc）。\n\nWebApp 界线：镜像模式 iPad 与电视显示同一画面，所以要全屏播放，电视才只见幻灯片；不能像原生 App 那样 iPad 显示控制、电视只出幻灯片。WebApp 也不能更改投影机分辨率；如画面未填满，请调整电视／投影机比例，或在设置更改输出比例。',
  exportImagesHint:'将播放列表每页存为 PNG（zip）。在 iPad 上用「文件」解压，再存入相簿。'}
 };
 var lang = new URLSearchParams(location.search).get('lang') ||
@@ -921,12 +921,13 @@ function startPresent(startIdx) {
   var root = document.getElementById('present-root');
   var stage = h('div', { 'class': 'stage' });
   var counter = h('div', { 'class': 'counter' });
-  var present = h('div', { 'class': 'present' }, [stage,
+  var miniCounter = h('div', { 'class': 'mini-counter' });
+  var present = h('div', { 'class': 'present' }, [stage, miniCounter,
     h('div', { 'class': 'hud' }, [
-      h('button', { text: '◀', 'aria-label': 'Previous', onclick: function (e) { e.stopPropagation(); go(idx - 1); } }),
-      h('button', { text: t('black'), onclick: function (e) { e.stopPropagation(); blackout = !blackout; draw(); } }),
+      h('button', { text: '◀', 'aria-label': 'Previous', onclick: function (e) { e.stopPropagation(); go(idx - 1); showHud(); } }),
+      h('button', { text: t('black'), onclick: function (e) { e.stopPropagation(); blackout = !blackout; draw(); showHud(); } }),
       counter,
-      h('button', { text: '▶', 'aria-label': 'Next', onclick: function (e) { e.stopPropagation(); go(idx + 1); } }),
+      h('button', { text: '▶', 'aria-label': 'Next', onclick: function (e) { e.stopPropagation(); go(idx + 1); showHud(); } }),
       h('button', { text: t('exit'), onclick: function (e) { e.stopPropagation(); exit(); } })
     ])]);
   root.innerHTML = '';
@@ -946,11 +947,17 @@ function startPresent(startIdx) {
   }
   acquireWakeLock();
   document.addEventListener('visibilitychange', onVisibility);
-  var hudTimer = null;
+  var hudTimer = null, miniTimer = null;
   function showHud() {
     present.classList.add('show-hud');
     clearTimeout(hudTimer);
-    hudTimer = setTimeout(function () { present.classList.remove('show-hud'); }, 3000);
+    hudTimer = setTimeout(function () { present.classList.remove('show-hud'); }, 1500);
+  }
+  function flashMiniCounter() {
+    miniCounter.textContent = (idx + 1) + ' / ' + slides.length;
+    miniCounter.classList.add('show');
+    clearTimeout(miniTimer);
+    miniTimer = setTimeout(function () { miniCounter.classList.remove('show'); }, 900);
   }
   function layout() {
     var s = state.settings, W = window.innerWidth, H = window.innerHeight;
@@ -977,7 +984,7 @@ function startPresent(startIdx) {
   }
   function go(n) {
     idx = Math.max(0, Math.min(slides.length - 1, n));
-    view.selSlide = idx; draw(); showHud();
+    view.selSlide = idx; draw(); flashMiniCounter();
   }
   function exit() {
     presenting = false;
@@ -998,22 +1005,39 @@ function startPresent(startIdx) {
   }
   document.addEventListener('keydown', onKey);
   window.addEventListener('resize', draw);
-  var touchX = null;
-  present.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  var touchX = null, pressTimer = null, longPressed = false;
+  present.addEventListener('touchstart', function (e) {
+    touchX = e.touches[0].clientX; longPressed = false;
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(function () { longPressed = true; showHud(); }, 500);
+  }, { passive: true });
+  present.addEventListener('touchmove', function () { clearTimeout(pressTimer); }, { passive: true });
   present.addEventListener('touchend', function (e) {
+    clearTimeout(pressTimer);
     if (touchX == null) return;
     var dx = e.changedTouches[0].clientX - touchX;
     touchX = null;
-    if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
+    if (!longPressed && Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
   }, { passive: true });
+  present.addEventListener('mousedown', function () {
+    longPressed = false;
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(function () { longPressed = true; showHud(); }, 500);
+  });
+  present.addEventListener('mouseup', function () { clearTimeout(pressTimer); });
+  var lastCentreTap = 0;
   present.addEventListener('click', function (e) {
-    if (e.target.closest('.hud')) return;
+    if (e.target.closest('.hud') || longPressed) { longPressed = false; return; }
     var x = e.clientX / window.innerWidth;
     if (x > 0.66) go(idx + 1);
     else if (x < 0.33) go(idx - 1);
-    else showHud();
+    else {
+      var now = Date.now();
+      if (now - lastCentreTap < 400) { showHud(); lastCentreTap = 0; }
+      else lastCentreTap = now;
+    }
   });
-  draw(); showHud();
+  draw(); flashMiniCounter();
 }
 
 /* ---------------- PowerPoint (.pptx) import, on-device ---------------- */
